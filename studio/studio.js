@@ -192,6 +192,13 @@
     styleLab.updateAppearance();
   }
   root.addEventListener('prism:appearance', reflect);
+  const templateLinks = [...document.querySelectorAll('a[data-template]')].map(link => [link, new URL(link.href)]);
+  function reflectTemplateLinks() {
+    for (const [link, url] of templateLinks) link.href = PrismTheme.appearanceURL(url, studioTheme.current).href;
+  }
+  if (location.protocol === 'file:') id('guide-link').href = '../docs/integration.md';
+  root.addEventListener('prism:appearance', reflectTemplateLinks);
+  reflectTemplateLinks();
   reflect();
   restoreView();
 })();

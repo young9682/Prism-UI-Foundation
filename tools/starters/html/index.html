@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" data-palette="graphite" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="young86">
+  <title>Service capacity</title><script src="./prism/theme.browser.js"></script>
+  <script>const appearance = PrismTheme.connect(document.documentElement);</script>
+  <link rel="stylesheet" href="./prism/tokens.css"><link rel="stylesheet" href="./prism/components.css">
+</head>
+<body class="pr-app"><main style="max-width:40rem;margin:auto;padding:2rem 1rem"><section class="pr-panel" style="padding:1.5rem">
+  <h1>Service capacity</h1><p>API Gateway · 42% in use</p>
+  <div class="pr-meter" role="meter" aria-label="Capacity in use" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42"><span style="width:42%"></span></div>
+  <p><button type="button" class="pr-control" id="mode">Switch color mode</button></p>
+</section></main>
+<script>document.getElementById('mode').addEventListener('click', () => appearance.set({ mode: appearance.current.mode === 'dark' ? 'light' : 'dark' }));</script>
+</body></html>

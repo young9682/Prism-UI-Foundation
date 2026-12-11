@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.adapters.json",
+  "compilerOptions": { "noEmit": true },
+  "include": ["**/*.tsx", "**/*.ts", "**/*.vue"],
+  "exclude": ["**/dist", "node_modules"]
+}

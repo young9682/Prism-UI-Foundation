@@ -3,3 +3,7 @@ node_modules/
 .taste-skill/
 output/playwright/tmp/
 *.log
+packages/*/dist/
+examples/frameworks/*/dist/
+docs/.vitepress/cache/
+/guide/

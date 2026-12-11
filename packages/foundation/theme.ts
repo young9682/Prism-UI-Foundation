@@ -21,6 +21,10 @@ export function resolveStyle(input: unknown, fallback: VisualStyle = 'swiss'): V
 }
 
 export type Mode = 'dark' | 'light';
+export type Tone = 'brand' | 'good' | 'warn' | 'alert' | 'quiet';
+export function percent(value: number): number {
+  return Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : 0;
+}
 export type Appearance = Readonly<{ palette: Palette; mode: Mode }>;
 type Candidate = { palette?: unknown; mode?: unknown };
 export const defaults: Appearance = Object.freeze({ palette: 'graphite', mode: 'dark' });

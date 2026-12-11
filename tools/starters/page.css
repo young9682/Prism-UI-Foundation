@@ -1,0 +1,4 @@
+body { margin: 0; }
+.pr-app { min-height: 100vh; }
+main { max-width: 40rem; margin: auto; padding: 2rem 1rem; }
+.pr-panel { padding: 1.5rem; }

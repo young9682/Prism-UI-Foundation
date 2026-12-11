@@ -1,18 +1,29 @@
 {
   "name": "prism-ui-foundation",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "author": "young86",
   "scripts": {
-    "dev": "sirv . --dev --host 127.0.0.1 --port 4173",
-    "build": "node tools/build-foundation.mjs",
-    "check": "node tools/build-foundation.mjs --check && node tools/check-tokens.mjs",
+    "dev": "pnpm run build && sirv . --dev --host 127.0.0.1 --port 4173",
+    "build": "node tools/build-foundation.mjs && pnpm run build:examples && pnpm run docs:build",
+    "build:adapters": "tsc -p packages/react && tsc -p packages/vue",
+    "build:examples": "pnpm run build:adapters && node tools/build-examples.mjs",
+    "docs:build": "vitepress build docs",
+    "docs:dev": "vitepress dev docs --host 127.0.0.1",
+    "check": "node tools/build-foundation.mjs --check && node tools/check-tokens.mjs && pnpm run build:adapters && vue-tsc --noEmit -p examples/frameworks",
     "check:studio": "node tools/check-studio.mjs",
-    "check:styles": "node tools/check-styles.mjs"
+    "check:styles": "node tools/check-styles.mjs",
+    "check:templates": "node tools/check-templates.mjs",
+    "audit:page": "node tools/audit-page.mjs",
+    "init:page": "node tools/init-page.mjs"
   },
   "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
     "playwright": "1.65.0",
     "sirv-cli": "3.0.1",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vite": "^5.4.14",
+    "vitepress": "1.6.4",
+    "vue-tsc": "^3.1.0"
   }
 }

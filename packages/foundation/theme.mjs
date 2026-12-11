@@ -15,6 +15,9 @@ export const visualStyles = {
 export function resolveStyle(input, fallback = 'swiss') {
     return typeof input === 'string' && Object.hasOwn(visualStyles, input) ? input : fallback;
 }
+export function percent(value) {
+    return Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : 0;
+}
 export const defaults = Object.freeze({ palette: 'graphite', mode: 'dark' });
 export function resolveAppearance(input, fallback = defaults) {
     const palette = input?.palette;

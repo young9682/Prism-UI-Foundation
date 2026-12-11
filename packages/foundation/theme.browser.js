@@ -5,6 +5,7 @@ var PrismTheme = (() => {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.defaults = exports.visualStyles = exports.palettes = void 0;
 exports.resolveStyle = resolveStyle;
+exports.percent = percent;
 exports.resolveAppearance = resolveAppearance;
 exports.applyAppearance = applyAppearance;
 exports.appearanceURL = appearanceURL;
@@ -25,6 +26,9 @@ exports.visualStyles = {
 };
 function resolveStyle(input, fallback = 'swiss') {
     return typeof input === 'string' && Object.hasOwn(exports.visualStyles, input) ? input : fallback;
+}
+function percent(value) {
+    return Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : 0;
 }
 exports.defaults = Object.freeze({ palette: 'graphite', mode: 'dark' });
 function resolveAppearance(input, fallback = exports.defaults) {

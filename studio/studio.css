@@ -144,6 +144,15 @@
 .style-caption p { margin: .23rem 0 0; max-width: 68ch; color: var(--pr-secondary); font-size: .8rem; }
 .open-edition { flex-shrink: 0; padding: .15rem 0; gap: .25rem; color: var(--pr-accent); font-size: .78rem; text-underline-offset: .2em; }
 .open-edition .pr-icon { width: .85rem; }
+.template-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .85rem; }
+.template-list > a { display: grid; align-content: start; gap: .55rem; min-width: 0; padding: 1.3rem; border: 1px solid var(--pr-line); border-radius: var(--pr-radius-panel); color: var(--pr-secondary); background: var(--pr-surface); text-decoration: none; }
+.template-list > a:hover { border-color: var(--pr-accent); background: var(--pr-surface-alt); }
+.template-list strong { font-size: 1.2rem; color: var(--pr-text); }
+.template-language { font: 500 var(--pr-text-xs) var(--pr-mono); color: var(--pr-accent); }
+@media (max-width: 380px) {
+  nav.studio-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .studio-tabs button { justify-content: center; }
+}
 @media (min-width: 850px) {
   .style-frames.comparing { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
   .comparing .style-frame { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; }

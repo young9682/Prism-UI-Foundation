@@ -12,6 +12,7 @@
       studio.searchParams.set('layout', root.dataset.layout);
       studio.hash = 'layouts';
     }
+    if (new URLSearchParams(location.search).get('from') === 'templates') studio.hash = 'templates';
     link.href = studio;
     document.querySelectorAll('[data-mode]').forEach(button => button.setAttribute('aria-pressed', button.dataset.mode === state.mode));
   }

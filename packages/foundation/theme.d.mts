@@ -40,6 +40,8 @@ export declare const visualStyles: {
 export type VisualStyle = keyof typeof visualStyles;
 export declare function resolveStyle(input: unknown, fallback?: VisualStyle): VisualStyle;
 export type Mode = 'dark' | 'light';
+export type Tone = 'brand' | 'good' | 'warn' | 'alert' | 'quiet';
+export declare function percent(value: number): number;
 export type Appearance = Readonly<{
     palette: Palette;
     mode: Mode;

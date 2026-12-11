@@ -1,0 +1,11 @@
+{
+  "name": "@prism-ui/react",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "author": "young86",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "dependencies": { "@prism-ui/foundation": "workspace:*" },
+  "peerDependencies": { "react": "^19.0.0" },
+  "devDependencies": { "react": "^19.2.0", "@types/react": "^19.2.0" }
+}

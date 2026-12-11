@@ -1,0 +1,11 @@
+{
+  "name": "@prism-ui/vue",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "author": "young86",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "dependencies": { "@prism-ui/foundation": "workspace:*" },
+  "peerDependencies": { "vue": "^3.5.0" },
+  "devDependencies": { "vue": "^3.5.0" }
+}
