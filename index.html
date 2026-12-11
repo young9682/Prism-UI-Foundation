@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="young86">
+  <meta name="description" content="An interactive CloudOps dashboard built with the Prism Graphite design system.">
+  <title>CloudOps · Prism UI Foundation</title>
+  <link rel="icon" href="./demo/mark.svg" type="image/svg+xml">
+  <script>
+    try {
+      const theme = localStorage.getItem('prism.graphite.mode');
+      if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+    } catch { /* The dashboard also works without browser storage. */ }
+  </script>
+  <link rel="stylesheet" href="./packages/foundation/tokens.css">
+  <link rel="stylesheet" href="./packages/foundation/components.css">
+  <link rel="stylesheet" href="./demo/layout.css">
+  <script defer src="./demo/data.js"></script>
+  <script defer src="./demo/chart.js"></script>
+  <script defer src="./demo/app.js"></script>
+</head>
+<body class="pr-app">
+  <a class="skip-link pr-control" href="#dashboard">Skip to dashboard</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-brand" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 4 27 10.4 16 17l-5.3-3.1 5.3-3.1 2.2 1.3 3-1.7-5.2-3-8 4.7v8.7l8 4.6 8-4.6v-4.3l-8 4.6-4.1-2.4v-3.4l4.1 2.4 11-6.3v11.3l-11 6.4-11-6.4V10.4z"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-metrics" viewBox="0 0 24 24"><path d="M3 18.5h18M4 14l4.5-5 4.1 3.2L20 5"/><path d="M16 5h4v4"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M6.5 7h.01m-.01 10h.01M15 7h3m-3 10h3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-fold" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6m6-12-6 6 6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.6"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 6-2.4 7.2-2.4 8.7 0 .7.6 1.1 1.4 1.1h14c.8 0 1.4-.4 1.4-1.1C20.4 15.2 18 14 18 8ZM9.5 20a3 3 0 0 0 5 0"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.6 14a8.8 8.8 0 0 1-10.8-10.6A9 9 0 1 0 20.6 14Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5 5.3-5.3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m10.3 4.5-8 13.8A1.9 1.9 0 0 0 4 21h16a1.9 1.9 0 0 0 1.7-2.7l-8-13.8a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.5m0 3.4v.1"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19a5 5 0 1 1 .8-9.9 6.4 6.4 0 0 1 12.4 2A4 4 0 0 1 19 19Z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m3 16 6-6 4 4 7-8m-6 0h6v6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m3 8 6 6 4-4 7 8m-6 0h6v-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.3 2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  </svg>
+
+  <div class="shell" id="shell">
+    <dialog id="sidebar" class="sidebar" aria-label="Workspace navigation" open>
+      <div class="brand-row">
+        <a class="brand" href="#dashboard" aria-label="CloudOps dashboard">
+          <span class="brand-mark"><svg aria-hidden="true"><use href="#i-brand"/></svg></span>
+          <span class="brand-name">CloudOps</span>
+        </a>
+        <button class="rail-toggle pr-icon-button" type="button" id="rail-toggle" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar">
+          <svg class="pr-icon" aria-hidden="true"><use href="#i-fold"/></svg>
+        </button>
+      </div>
+      <nav class="side-nav" aria-label="Dashboard sections">
+        <a href="#dashboard" aria-label="Dashboard" title="Dashboard" aria-current="location"><svg class="pr-icon" aria-hidden="true"><use href="#i-dashboard"/></svg><span>Dashboard</span></a>
+        <a href="#performance" aria-label="Metrics" title="Metrics"><svg class="pr-icon" aria-hidden="true"><use href="#i-metrics"/></svg><span>Metrics</span></a>
+        <a href="#infrastructure" aria-label="Infrastructure" title="Infrastructure"><svg class="pr-icon" aria-hidden="true"><use href="#i-server"/></svg><span>Infrastructure</span></a>
+        <a href="#incidents" aria-label="Services" title="Services"><svg class="pr-icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Services</span></a>
+      </nav>
+      <div class="sidebar-foot"><svg class="pr-icon" aria-hidden="true"><use href="#i-layers"/></svg><div>Prism UI Foundation<small>Demo workspace</small></div></div>
+    </dialog>
+
+    <main id="dashboard" tabindex="-1">
+      <header class="topbar">
+        <div class="page-title">
+          <button id="menu-open" type="button" class="pr-icon-button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg class="pr-icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+          <h1>Dashboard</h1>
+        </div>
+        <div class="top-actions">
+          <button id="open-search" type="button" class="pr-control search-trigger" aria-label="Search dashboard"><svg class="pr-icon" aria-hidden="true"><use href="#i-search"/></svg><span>Search dashboard</span><kbd id="shortcut">Ctrl K</kbd></button>
+          <div class="pr-segment theme-switch" role="group" aria-label="Color theme">
+            <button type="button" data-mode="light" aria-label="Light theme" title="Light theme"><svg class="pr-icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+            <button type="button" data-mode="dark" aria-label="Dark theme" title="Dark theme"><svg class="pr-icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+          </div>
+          <button id="open-activity" type="button" class="pr-icon-button activity-trigger" aria-label="Recent activity" title="Recent activity"><svg class="pr-icon" aria-hidden="true"><use href="#i-bell"/></svg></button>
+          <span class="avatar" aria-label="young86" title="young86">Y</span>
+        </div>
+      </header>
+      <div class="statusbar">
+        <div class="system-status"><svg class="pr-icon" aria-hidden="true"><use href="#i-check"/></svg><strong>All systems operational</strong><span class="status-sep" aria-hidden="true">·</span><span id="last-incident">Last incident 2h ago</span></div>
+        <div class="filters">
+          <label class="period-control pr-control"><svg class="pr-icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            <select id="period" aria-label="Reporting period"><option value="6">Last 6 hours</option><option value="24" selected>Last 24 hours</option><option value="168">Last 7 days</option></select>
+            <svg class="pr-icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </label>
+          <div class="pr-segment env-switch" role="group" aria-label="Environment">
+            <button type="button" data-env="production" aria-pressed="true">Production</button>
+            <button type="button" data-env="staging" aria-pressed="false">Staging</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <section class="kpi-grid" id="summary" aria-label="System overview"></section>
+        <div class="panel-grid">
+          <section id="performance" class="pr-panel chart-panel" tabindex="-1" aria-labelledby="chart-title">
+            <div class="pr-panel-head">
+              <h2 id="chart-title">Application performance</h2>
+              <ul class="legend" aria-label="Chart series">
+                <li><i class="pr-dot requests"></i>Requests/min</li>
+                <li><i class="pr-dot latency"></i>Avg response</li>
+                <li><i class="pr-dot errors"></i>Error rate</li>
+              </ul>
+            </div>
+            <div class="chart-units" aria-hidden="true"><span>Requests/min</span><span>ms / %</span></div>
+            <div id="plot" class="plot" role="group" tabindex="0" aria-label="Application performance chart" aria-describedby="plot-help">
+              <svg id="plot-svg" aria-hidden="true"></svg>
+              <div id="chart-tip" class="chart-tip" aria-hidden="true" hidden></div>
+            </div>
+            <p id="plot-help" class="pr-sr-only">Use the left and right arrow keys to inspect samples. Press Escape to hide the tooltip.</p>
+            <output id="chart-reading" class="pr-sr-only" aria-live="polite"></output>
+          </section>
+          <section id="infrastructure" class="pr-panel resource-panel" tabindex="-1" aria-labelledby="infra-title">
+            <div class="pr-panel-head"><h2 id="infra-title">Infrastructure</h2><svg class="pr-icon panel-icon" aria-hidden="true"><use href="#i-server"/></svg></div>
+            <div class="resources" id="resources"></div>
+          </section>
+          <section id="incidents" class="pr-panel incidents-panel" tabindex="-1" aria-labelledby="incidents-title">
+            <div class="pr-panel-head"><h2 id="incidents-title">Reliability &amp; incidents</h2><span class="mttr"><abbr title="Mean time to resolution">MTTR</abbr> <strong id="mttr"></strong></span></div>
+            <table class="pr-table incidents-table">
+              <caption class="pr-sr-only">Resolved incidents in the selected environment and period</caption>
+              <thead><tr><th scope="col">Service</th><th scope="col">Duration</th><th scope="col">Priority</th><th scope="col"><span class="pr-sr-only">Details</span></th></tr></thead>
+              <tbody id="incident-rows"></tbody>
+            </table>
+            <div class="table-foot"><span id="row-range" aria-live="polite"></span><nav id="pages" aria-label="Incident pages"></nav></div>
+          </section>
+          <section id="capacity" class="pr-panel capacity-panel" tabindex="-1" aria-labelledby="capacity-title">
+            <div class="pr-panel-head"><h2 id="capacity-title">Capacity</h2><svg class="pr-icon panel-icon" aria-hidden="true"><use href="#i-layers"/></svg></div>
+            <div class="capacity-summary">
+              <div class="pool-label">General-purpose pool</div>
+              <div class="capacity-number"><strong id="capacity-percent"></strong><span>in use</span></div>
+              <div class="capacity-meter pr-meter" id="capacity-meter" role="meter" aria-label="Pool utilization" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+            </div>
+            <dl class="capacity-stats" id="capacity-stats"></dl>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <dialog class="overlay pr-panel" id="search-dialog" aria-labelledby="search-title">
+    <div class="dialog-head"><h2 id="search-title">Search dashboard</h2><button type="button" class="pr-icon-button close-dialog" aria-label="Close search"><svg class="pr-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <label class="search-input"><svg class="pr-icon" aria-hidden="true"><use href="#i-search"/></svg><input id="search-field" type="search" aria-label="Search sections and services" placeholder="Search sections and services" autocomplete="off"></label>
+    <div id="search-results" class="result-list"></div>
+  </dialog>
+  <dialog class="overlay pr-panel" id="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog-head"><h2 id="detail-title"></h2><button type="button" class="pr-icon-button close-dialog" aria-label="Close details"><svg class="pr-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div id="detail-content"></div>
+  </dialog>
+</body>
+</html>

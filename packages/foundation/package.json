@@ -1,0 +1,10 @@
+{
+  "name": "@prism-ui/foundation",
+  "version": "0.1.0",
+  "private": true,
+  "author": "young86",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./components.css": "./components.css"
+  }
+}

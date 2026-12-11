@@ -1,0 +1,13 @@
+{
+  "name": "prism-ui-foundation",
+  "version": "0.1.0",
+  "private": true,
+  "author": "young86",
+  "scripts": {
+    "dev": "sirv . --dev --host 127.0.0.1 --port 4173",
+    "check": "node tools/check-tokens.mjs"
+  },
+  "devDependencies": {
+    "sirv-cli": "3.0.1"
+  }
+}
