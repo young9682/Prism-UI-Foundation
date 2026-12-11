@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-palette="graphite" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="young86">
+  <meta name="description" content="A sample optics lab open day from the Prism visual style collection.">
+  <title>Lab Open Day · Meridian Optics Lab</title>
+  <link rel="icon" href="../../studio/prism.svg" type="image/svg+xml">
+  <script src="../../packages/foundation/theme.browser.js"></script>
+  <script>const pageTheme = PrismTheme.connect(document.documentElement);</script>
+  <link rel="stylesheet" href="../../packages/foundation/tokens.css">
+  <link rel="stylesheet" href="../../packages/foundation/components.css">
+  <link rel="stylesheet" href="../../packages/foundation/editorial.css">
+  <script defer src="./open-day.js"></script>
+  <style>
+    main { max-width: 78rem; margin: 0 auto; }
+    .return { display: block; width: fit-content; margin: 1.25rem auto; padding: .5rem; color: var(--pr-accent); }
+  </style>
+</head>
+<body class="pr-app">
+  <main><pr-open-day heading-level="1"></pr-open-day></main>
+  <footer><a class="return" href="../../studio/index.html#styles">Back to Styles</a></footer>
+  <script>
+    const edition = document.querySelector('pr-open-day');
+    const params = new URLSearchParams(location.search);
+    edition.dataset.style = PrismTheme.resolveStyle(params.get('style'));
+    edition.toggleAttribute('data-grayscale', params.get('grayscale') === '1');
+    function updateStudioLink() {
+      const back = PrismTheme.appearanceURL(new URL('../../studio/index.html#styles', location.href), pageTheme.current);
+      const primary = PrismTheme.resolveStyle(params.get('primary'), edition.dataset.style);
+      back.searchParams.set('style', primary);
+      const compare = params.get('compare');
+      if (compare !== primary && Object.hasOwn(PrismTheme.visualStyles, compare)) back.searchParams.set('compare', compare);
+      if (edition.hasAttribute('data-grayscale')) back.searchParams.set('grayscale', '1');
+      document.querySelector('.return').href = back.href;
+    }
+    updateStudioLink();
+    document.documentElement.addEventListener('prism:appearance', updateStudioLink);
+  </script>
+</body>
+</html>

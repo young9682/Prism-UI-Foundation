@@ -1,0 +1,235 @@
+/* Set data-style on .pr-edition. Palette and mode inherit from the nearest themed host. */
+.pr-edition {
+  container: edition / inline-size;
+  display: block;
+  min-width: 0;
+  --ed-serif: Baskervville, Georgia, "Times New Roman", serif;
+  --ed-sans: var(--pr-font);
+  --ed-pad: clamp(1.15rem, 4.2cqi, 3.5rem);
+}
+.pr-sheet {
+  margin: 0;
+  padding: var(--ed-pad);
+  color: var(--pr-text);
+  background: var(--pr-surface);
+  font: 400 1rem/1.5 var(--ed-sans);
+}
+.pr-edition[data-grayscale] :is(.pr-sheet, .pr-booking) { filter: grayscale(1); }
+.pr-sheet *, .pr-booking * { box-sizing: border-box; min-width: 0; }
+:where(.pr-sheet) :where(figure, figcaption, .pr-display, .pr-programme-title, p, ol) { margin: 0; }
+.pr-imprint, .pr-lab-name, .pr-jump { display: flex; align-items: center; }
+.pr-imprint {
+  justify-content: space-between;
+  gap: .8rem;
+  padding-bottom: .8rem;
+  border-bottom: 1px solid var(--pr-line);
+}
+.pr-lab-name { gap: .55em; font-size: clamp(.82rem, 1.4cqi, 1rem); font-weight: 650; }
+.pr-lab-name i {
+  position: relative;
+  width: 1.2em; height: 1.2em;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  color: var(--pr-accent);
+  transform: rotate(-35deg);
+}
+.pr-lab-name i::after { content: ""; position: absolute; inset: 38% -25%; border-block: 1px solid currentColor; }
+.pr-sheet .pr-jump {
+  gap: .45em; min-height: 2.25rem; padding: 0 .16rem;
+  border: 0; background: transparent; color: var(--pr-secondary); font: 500 .78rem var(--ed-sans);
+}
+.pr-jump:hover, .pr-plate a:hover { text-decoration: underline; }
+.pr-spread {
+  display: grid;
+  grid-template-areas: "intro" "visit" "plate";
+  gap: clamp(1rem, 3cqi, 2.4rem);
+  padding-block: var(--ed-pad);
+}
+.pr-intro { grid-area: intro; align-self: center; }
+.pr-display { font-size: clamp(2.45rem, 7.8cqi, 6.3rem); line-height: .98; letter-spacing: -.05em; text-wrap: balance; }
+.pr-sheet .pr-lead {
+  max-width: 44ch;
+  margin-top: .9em;
+  color: var(--pr-secondary);
+  font-size: clamp(.95rem, 1.7cqi, 1.16rem);
+  line-height: 1.54;
+}
+.pr-visit { grid-area: visit; align-self: center; }
+.pr-date { display: block; color: var(--pr-accent); font-weight: 650; }
+.pr-sheet .pr-venue { margin-top: .35rem; font-size: .84rem; color: var(--pr-secondary); }
+.pr-venue span { display: block; }
+.pr-sheet .pr-book {
+  display: inline-flex; align-items: center; justify-content: center; gap: .8em;
+  min-height: 2.6rem; max-width: 100%; margin-top: 1rem; padding: .55em 1em;
+  border: 1px solid var(--pr-accent); background: var(--pr-accent); color: var(--pr-on-accent);
+  font: 650 .86rem/1.35 var(--ed-sans);
+}
+.pr-book::after { content: "→" / ""; font-size: 1.1em; }
+.pr-book:hover { text-decoration: underline; text-underline-offset: .18em; }
+.pr-sheet .pr-book-status { max-width: 34ch; margin-top: .45rem; color: var(--pr-secondary); font: 500 .78rem/1.45 var(--ed-sans); }
+.pr-book-status:empty { display: none; }
+.pr-plate { grid-area: plate; align-self: center; }
+.pr-image { position: relative; overflow: hidden; background: var(--pr-surface-alt); }
+.pr-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pr-plate figcaption { margin-top: .4rem; color: var(--pr-muted); font: 400 .7rem/1.4 var(--pr-mono); }
+.pr-plate a { color: inherit; text-decoration: none; }
+.pr-programme { padding-top: 1rem; border-top: 1px solid var(--pr-line); }
+.pr-programme-title { width: fit-content; font-size: 1.14rem; line-height: 1.3; }
+.pr-programme ol { display: grid; padding: 0; margin-top: .65rem; list-style: none; }
+.pr-programme li { display: flex; align-items: baseline; gap: 1.6rem; padding: .68rem 0; border-top: 1px solid var(--pr-divider); font-size: .9rem; }
+.pr-programme time { color: var(--pr-accent); font: 500 .82rem var(--pr-mono); }
+.pr-booking {
+  width: min(23rem, calc(100% - 2rem)); max-height: 90dvh;
+  padding: 1.45rem; border: 1px solid var(--pr-line); border-radius: var(--pr-radius-panel);
+  color: var(--pr-text); background: var(--pr-surface); box-shadow: var(--pr-float-shadow); font-family: var(--ed-sans);
+}
+.pr-booking::backdrop { background: rgb(7 12 20 / .65); }
+.pr-booking h2 { margin: 0; font-size: 1.45rem; }
+.pr-booking p { margin: .5rem 0 1.15rem; color: var(--pr-secondary); font-size: .9rem; }
+.pr-booking :is(label, select) { display: block; width: 100%; }
+.pr-booking label { margin-bottom: .3rem; font-size: .86rem; }
+.pr-booking form > div { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.15rem; }
+
+/* Swiss International Typographic Style */
+[data-style="swiss"] .pr-imprint { border-bottom: .35rem solid var(--pr-text); }
+[data-style="swiss"] .pr-spread {
+  grid-template: "visit intro" auto "visit plate" auto / minmax(8.5rem, 1fr) minmax(0, 3fr);
+  align-items: start;
+}
+[data-style="swiss"] .pr-visit { align-self: stretch; border-right: 1px solid var(--pr-line); padding-right: .7rem; }
+[data-style="swiss"] .pr-display { font-family: Inter, Arial, sans-serif; font-size: clamp(2.9rem, 9.3cqi, 7.6rem); font-weight: 750; letter-spacing: -.075em; }
+[data-style="swiss"] .pr-date { line-height: 1; }
+[data-style="swiss"] .pr-date b { display: block; font: 720 clamp(3.4rem, 9cqi, 7.2rem)/.88 Inter, Arial, sans-serif; letter-spacing: -.085em; margin: 0 0 .35rem -.06em; }
+[data-style="swiss"] .pr-venue { margin-top: 1.1rem; }
+[data-style="swiss"] .pr-book { padding-inline: .8em; }
+[data-style="swiss"] .pr-book::after { display: none; }
+[data-style="swiss"] .pr-image { aspect-ratio: 3.1 / 1; }
+[data-style="swiss"] .pr-image img { object-position: 50% 52%; filter: grayscale(1); }
+[data-style="swiss"] .pr-programme { display: grid; grid-template-columns: minmax(8.5rem, 1fr) minmax(0, 3fr); gap: clamp(1rem, 3cqi, 2.4rem); border-top: .22rem solid var(--pr-text); }
+[data-style="swiss"] .pr-programme ol { margin: 0; }
+[data-style="swiss"] .pr-programme li:first-child { border: 0; padding-top: 0; }
+[data-style="swiss"] .pr-programme time { flex-basis: 20%; }
+
+/* Romanticism-inspired photographic spread */
+[data-style="romanticism"] .pr-spread {
+  position: relative; isolation: isolate; overflow: hidden; grid-template-areas: "intro" "visit";
+  align-content: end; min-height: clamp(27rem, 50cqi, 38rem);
+  gap: 1.15rem; padding: clamp(1.25rem, 5cqi, 4.3rem); margin-block: 1rem 1.4rem; background: #182029;
+}
+[data-style="romanticism"] .pr-plate { position: absolute; inset: 0; z-index: -1; grid-area: auto; width: 100%; height: 100%; }
+[data-style="romanticism"] .pr-image { height: 100%; background: #182029; }
+[data-style="romanticism"] .pr-image img { object-position: 65% 55%; transform: scale(1.23); transform-origin: 65% 52%; filter: sepia(.25) saturate(.82) contrast(1.07); }
+[data-style="romanticism"] .pr-image::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgb(11 17 24 / .9), rgb(11 17 24 / .73) min(29rem, 78%), rgb(11 17 24 / .1)), linear-gradient(to top, rgb(11 17 24 / .67), transparent 72%);
+}
+[data-style="romanticism"] .pr-display { max-width: 9ch; color: #fff; font: 400 clamp(3.3rem, 9cqi, 7.7rem)/.86 var(--ed-serif); letter-spacing: -.065em; }
+[data-style="romanticism"] .pr-display span { display: block; font-style: italic; }
+[data-style="romanticism"] .pr-lead { max-width: 34ch; font-family: var(--ed-serif); font-size: clamp(1.03rem, 2cqi, 1.4rem); }
+[data-style="romanticism"] :is(.pr-date, .pr-lead, .pr-venue, .pr-book-status) { color: #fff; }
+[data-style="romanticism"] .pr-date { font: italic 1.25rem var(--ed-serif); }
+[data-style="romanticism"] .pr-plate figcaption {
+  position: absolute; right: .65rem; bottom: .55rem; color: white; padding: .12rem .35rem; background: #17202a;
+}
+[data-style="romanticism"] .pr-book { margin-bottom: .45rem; }
+[data-style="romanticism"] .pr-programme-title { font: italic 1.65rem var(--ed-serif); }
+
+/* Naturalism, composed as a photographic field note */
+[data-style="naturalism"] .pr-spread {
+  grid-template: "plate intro" auto "plate visit" auto / minmax(0, 1.45fr) minmax(0, 1fr);
+  align-content: start; gap: 1rem clamp(1.3rem, 4cqi, 3.6rem);
+}
+[data-style="naturalism"] .pr-plate { align-self: start; }
+[data-style="naturalism"] .pr-image { aspect-ratio: 4 / 3; }
+[data-style="naturalism"] .pr-plate figcaption { text-align: left; padding-top: .35rem; border-top: 1px solid var(--pr-line); }
+[data-style="naturalism"] .pr-intro { align-self: end; }
+[data-style="naturalism"] .pr-display { font: 400 clamp(2.5rem, 6.7cqi, 5.5rem)/1.04 var(--ed-serif); letter-spacing: -.055em; }
+[data-style="naturalism"] .pr-lead { max-width: 32ch; font-family: var(--ed-serif); }
+[data-style="naturalism"] .pr-visit { align-self: start; padding-left: .8rem; border-left: 2px solid var(--pr-accent); }
+[data-style="naturalism"] .pr-date { font-family: var(--pr-mono); font-size: .85rem; }
+[data-style="naturalism"] .pr-book { border-radius: .3rem; }
+[data-style="naturalism"] .pr-programme { margin-left: 15%; }
+[data-style="naturalism"] .pr-programme-title { font: 400 1.55rem var(--ed-serif); }
+
+/* Modernism, organised by function */
+[data-style="modernism"] .pr-spread {
+  grid-template: "intro visit" auto "plate plate" auto / minmax(0, 1.65fr) minmax(8.5rem, 1fr);
+  gap: .45rem; padding-block: .85rem;
+}
+[data-style="modernism"] :is(.pr-intro, .pr-visit) { align-self: stretch; display: flex; flex-direction: column; align-items: start; justify-content: center; padding: clamp(1rem, 2.6cqi, 2.4rem); background: var(--pr-surface-alt); }
+[data-style="modernism"] .pr-display { font-weight: 580; letter-spacing: -.07em; font-size: clamp(2.1rem, 6.2cqi, 5rem); }
+[data-style="modernism"] .pr-visit { background: var(--pr-accent-soft); }
+[data-style="modernism"] .pr-date { font-size: clamp(1rem, 2.2cqi, 1.6rem); letter-spacing: -.035em; }
+[data-style="modernism"] .pr-image { aspect-ratio: 4.6 / 1; }
+[data-style="modernism"] .pr-plate { position: relative; }
+[data-style="modernism"] .pr-plate figcaption { position: absolute; bottom: 0; right: 0; padding: .24rem .6rem; background: var(--pr-surface); }
+[data-style="modernism"] .pr-programme { border: 0; padding-top: .45rem; }
+[data-style="modernism"] .pr-programme ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+[data-style="modernism"] .pr-programme li { display: grid; align-content: start; gap: .4rem; padding: .8rem; background: var(--pr-surface-alt); border: 0; }
+
+/* Classicism, set as an axial invitation */
+[data-style="classicism"] .pr-sheet { padding-inline: clamp(1.4rem, 8cqi, 6.4rem); }
+[data-style="classicism"] .pr-imprint { border-block: 1px solid var(--pr-line); padding-block: .4rem; }
+[data-style="classicism"] .pr-lab-name { font: small-caps 1.03rem var(--ed-serif); letter-spacing: .065em; }
+[data-style="classicism"] .pr-spread { grid-template-areas: "intro" "plate" "visit"; justify-items: center; text-align: center; gap: 1.25rem; }
+[data-style="classicism"] .pr-display { font: 400 clamp(2.7rem, 7.6cqi, 6.3rem)/1.03 var(--ed-serif); letter-spacing: -.045em; }
+[data-style="classicism"] .pr-lead { margin-inline: auto; font: 400 clamp(1rem, 1.8cqi, 1.2rem)/1.5 var(--ed-serif); }
+[data-style="classicism"] .pr-plate { width: min(70%, 25rem); }
+[data-style="classicism"] .pr-image { padding: 3px; border: 1px solid var(--pr-accent); background: var(--pr-surface); border-radius: 50%; aspect-ratio: 2.8 / 1; }
+[data-style="classicism"] .pr-image img { border-radius: inherit; filter: sepia(.3); }
+[data-style="classicism"] .pr-date { font: small-caps 1.25rem var(--ed-serif); letter-spacing: .07em; }
+[data-style="classicism"] .pr-book { border-block-width: 3px; border-block-style: double; color: var(--pr-text); background: var(--pr-surface); font-family: var(--ed-serif); font-size: 1rem; }
+[data-style="classicism"] .pr-programme { max-width: 38rem; margin: auto; text-align: center; border-top: 3px double var(--pr-line); }
+[data-style="classicism"] .pr-programme-title { margin-inline: auto; font: 400 1.5rem var(--ed-serif); }
+[data-style="classicism"] .pr-programme li { justify-content: center; font-family: var(--ed-serif); font-size: 1rem; }
+
+/* Art Deco, with a stepped proscenium and a fanlight */
+[data-style="art-deco"] .pr-sheet { outline: 3px double var(--pr-accent); outline-offset: -.55rem; }
+[data-style="art-deco"] .pr-imprint { border-bottom: 3px double var(--pr-accent); }
+[data-style="art-deco"] .pr-spread { grid-template: "intro intro" auto "plate visit" auto / minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.1rem clamp(1rem, 3.3cqi, 3rem); }
+[data-style="art-deco"] .pr-intro { position: relative; text-align: center; }
+[data-style="art-deco"] .pr-intro::before {
+  content: ""; display: block; width: clamp(3rem, 8cqi, 6rem); aspect-ratio: 2; margin: 0 auto .75rem;
+  border: 1px solid var(--pr-accent); border-radius: 8rem 8rem 0 0;
+  background: repeating-conic-gradient(from -90deg at 50% 100%, var(--pr-accent) 0deg 1.8deg, transparent 2deg 18deg);
+}
+[data-style="art-deco"] .pr-display { font: 500 clamp(2rem, 5.9cqi, 4.8rem)/1.04 "Century Gothic", var(--ed-sans); letter-spacing: .11em; text-transform: uppercase; }
+[data-style="art-deco"] .pr-lead { margin: .7rem auto 0; }
+[data-style="art-deco"] .pr-image {
+  --step: clamp(.5rem, 1.7cqi, 1.2rem);
+  clip-path: polygon(0 calc(var(--step) * 2), var(--step) calc(var(--step) * 2), var(--step) var(--step), calc(var(--step) * 2) var(--step), calc(var(--step) * 2) 0, calc(100% - var(--step) * 2) 0, calc(100% - var(--step) * 2) var(--step), calc(100% - var(--step)) var(--step), calc(100% - var(--step)) calc(var(--step) * 2), 100% calc(var(--step) * 2), 100% 100%, 0 100%);
+  aspect-ratio: 2.15 / 1; background: var(--pr-accent); padding: 2px;
+}
+[data-style="art-deco"] .pr-image img { clip-path: inherit; filter: sepia(.48) contrast(1.05); }
+[data-style="art-deco"] .pr-plate figcaption { text-align: center; }
+[data-style="art-deco"] .pr-visit { padding-block: .82rem; border-block: 3px double var(--pr-accent); text-align: center; }
+[data-style="art-deco"] .pr-date { text-transform: uppercase; letter-spacing: .12em; }
+[data-style="art-deco"] .pr-book { text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; }
+[data-style="art-deco"] .pr-book-status { margin-inline: auto; }
+[data-style="art-deco"] .pr-programme { border-block: 3px double var(--pr-accent); padding: .75rem 0; }
+[data-style="art-deco"] .pr-programme-title { margin-inline: auto; font-size: .91rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+[data-style="art-deco"] .pr-programme li { justify-content: space-between; }
+
+@container edition (max-width: 34rem) {
+  [data-style="romanticism"] .pr-image::after { background: linear-gradient(90deg, rgb(11 17 24 / .88), rgb(11 17 24 / .73)); }
+  [data-style="swiss"] .pr-spread { grid-template: "intro intro" auto "visit plate" auto / minmax(7.3rem, 1fr) minmax(0, 1.3fr); }
+  [data-style="swiss"] .pr-image { aspect-ratio: 1 / 1; }
+  [data-style="swiss"] .pr-programme { display: block; }
+  [data-style="swiss"] .pr-programme ol { margin-top: .8rem; }
+  [data-style="naturalism"] .pr-spread { grid-template: "plate" "intro" "visit" / 1fr; }
+  [data-style="naturalism"] .pr-image { aspect-ratio: 4 / 3; max-height: 18rem; }
+  [data-style="naturalism"] .pr-image img { object-fit: contain; }
+  [data-style="naturalism"] .pr-programme { margin: 0; }
+  [data-style="modernism"] .pr-spread { grid-template-columns: minmax(0, 1.2fr) minmax(7.2rem, 1fr); }
+  [data-style="modernism"] .pr-image { aspect-ratio: 3.25 / 1; }
+  [data-style="art-deco"] .pr-spread { grid-template: "intro" "plate" "visit" / 1fr; }
+  [data-style="art-deco"] .pr-plate { width: min(90%, 22rem); margin-inline: auto; }
+}
+@container edition (max-width: 24rem) {
+  [data-style="modernism"] .pr-spread { grid-template: "intro" "visit" "plate" / 1fr; }
+  [data-style="modernism"] .pr-visit { display: block; }
+  [data-style="modernism"] .pr-programme ol { grid-template-columns: 1fr; }
+  [data-style="modernism"] .pr-programme li { display: flex; gap: 1rem; }
+  [data-style="romanticism"] .pr-spread { min-height: 26rem; padding-bottom: 2.7rem; }
+  [data-style="classicism"] .pr-plate { width: 85%; }
+}

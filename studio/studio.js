@@ -8,6 +8,7 @@
   const style = () => getComputedStyle(root);
   const value = (styles, key) => styles.getPropertyValue('--pr-' + key).trim();
   const preview = createDashboardPreview();
+  const styleLab = createStyleLab(studioTheme);
   const choices = id('palettes');
   choices.innerHTML = Object.entries(PrismTheme.palettes).map(([key, label]) =>
     `<button type="button" class="palette-choice" data-family="${key}" aria-label="${label}">
@@ -161,6 +162,7 @@
     }
     if (push && location.hash !== '#' + name) history.pushState(null, '', '#' + name);
     if (name === 'layouts') preview.open();
+    if (name === 'styles') styleLab.open();
   }
   function restoreView() {
     const key = location.hash.slice(1);
@@ -187,6 +189,7 @@
     renderTokens();
     showMaterials();
     preview.configure();
+    styleLab.updateAppearance();
   }
   root.addEventListener('prism:appearance', reflect);
   reflect();

@@ -3,7 +3,8 @@ var PrismTheme = (() => {
   const exports = {};
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.defaults = exports.palettes = void 0;
+exports.defaults = exports.visualStyles = exports.palettes = void 0;
+exports.resolveStyle = resolveStyle;
 exports.resolveAppearance = resolveAppearance;
 exports.applyAppearance = applyAppearance;
 exports.appearanceURL = appearanceURL;
@@ -14,6 +15,17 @@ exports.palettes = {
     sage: 'Sage Studio',
     midnight: 'Midnight Terminal'
 };
+exports.visualStyles = {
+    swiss: { name: 'Swiss International', zh: '瑞士国际主义', description: 'Follow the date column down the asymmetric grid to the ruled timetable.' },
+    romanticism: { name: 'Romanticism', zh: '浪漫主义', description: 'A sweep of italic type meets a close, shadowed crop of the optical bench.' },
+    naturalism: { name: 'Naturalism', zh: '自然主义', description: 'The full workbench and its caption lead into a field note beside the photograph.' },
+    modernism: { name: 'Modernism', zh: '现代主义', description: 'The invitation, booking details and sessions each occupy a distinct rectangular module.' },
+    classicism: { name: 'Classicism', zh: '古典主义', description: 'A centered serif invitation, oval photograph and paired rules share one axis.' },
+    'art-deco': { name: 'Art Deco', zh: '装饰艺术', description: 'Stepped corners, parallel rules and widely spaced capitals frame the invitation.' }
+};
+function resolveStyle(input, fallback = 'swiss') {
+    return typeof input === 'string' && Object.hasOwn(exports.visualStyles, input) ? input : fallback;
+}
 exports.defaults = Object.freeze({ palette: 'graphite', mode: 'dark' });
 function resolveAppearance(input, fallback = exports.defaults) {
     const palette = input?.palette;
@@ -65,10 +77,11 @@ function connect(root, persistent = true) {
         root.dispatchEvent(new CustomEvent('prism:appearance', { detail: current }));
     }
     function syncURL(next) {
-        if (!params.has('palette') && !params.has('mode'))
+        const url = new URL(location.href);
+        if (!url.searchParams.has('palette') && !url.searchParams.has('mode'))
             return;
         try {
-            history.replaceState(history.state, '', appearanceURL(new URL(location.href), next));
+            history.replaceState(history.state, '', appearanceURL(url, next));
         }
         catch { /* File URLs may limit history changes. */ }
     }

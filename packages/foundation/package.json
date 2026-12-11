@@ -1,11 +1,12 @@
 {
   "name": "@prism-ui/foundation",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "author": "young86",
   "exports": {
     "./tokens.css": "./tokens.css",
     "./components.css": "./components.css",
+    "./editorial.css": "./editorial.css",
     "./tokens.json": "./tokens.json",
     "./theme": {
       "types": "./theme.d.mts",

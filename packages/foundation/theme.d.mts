@@ -5,6 +5,40 @@ export declare const palettes: {
     readonly midnight: "Midnight Terminal";
 };
 export type Palette = keyof typeof palettes;
+export declare const visualStyles: {
+    readonly swiss: {
+        readonly name: "Swiss International";
+        readonly zh: "瑞士国际主义";
+        readonly description: "Follow the date column down the asymmetric grid to the ruled timetable.";
+    };
+    readonly romanticism: {
+        readonly name: "Romanticism";
+        readonly zh: "浪漫主义";
+        readonly description: "A sweep of italic type meets a close, shadowed crop of the optical bench.";
+    };
+    readonly naturalism: {
+        readonly name: "Naturalism";
+        readonly zh: "自然主义";
+        readonly description: "The full workbench and its caption lead into a field note beside the photograph.";
+    };
+    readonly modernism: {
+        readonly name: "Modernism";
+        readonly zh: "现代主义";
+        readonly description: "The invitation, booking details and sessions each occupy a distinct rectangular module.";
+    };
+    readonly classicism: {
+        readonly name: "Classicism";
+        readonly zh: "古典主义";
+        readonly description: "A centered serif invitation, oval photograph and paired rules share one axis.";
+    };
+    readonly 'art-deco': {
+        readonly name: "Art Deco";
+        readonly zh: "装饰艺术";
+        readonly description: "Stepped corners, parallel rules and widely spaced capitals frame the invitation.";
+    };
+};
+export type VisualStyle = keyof typeof visualStyles;
+export declare function resolveStyle(input: unknown, fallback?: VisualStyle): VisualStyle;
 export type Mode = 'dark' | 'light';
 export type Appearance = Readonly<{
     palette: Palette;

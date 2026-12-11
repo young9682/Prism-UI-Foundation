@@ -1,13 +1,14 @@
 {
   "name": "prism-ui-foundation",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "author": "young86",
   "scripts": {
     "dev": "sirv . --dev --host 127.0.0.1 --port 4173",
     "build": "node tools/build-foundation.mjs",
     "check": "node tools/build-foundation.mjs --check && node tools/check-tokens.mjs",
-    "check:studio": "node tools/check-studio.mjs"
+    "check:studio": "node tools/check-studio.mjs",
+    "check:styles": "node tools/check-styles.mjs"
   },
   "devDependencies": {
     "playwright": "1.65.0",

@@ -6,6 +6,20 @@ export const palettes = {
 } as const;
 
 export type Palette = keyof typeof palettes;
+export const visualStyles = {
+  swiss: { name: 'Swiss International', zh: '瑞士国际主义', description: 'Follow the date column down the asymmetric grid to the ruled timetable.' },
+  romanticism: { name: 'Romanticism', zh: '浪漫主义', description: 'A sweep of italic type meets a close, shadowed crop of the optical bench.' },
+  naturalism: { name: 'Naturalism', zh: '自然主义', description: 'The full workbench and its caption lead into a field note beside the photograph.' },
+  modernism: { name: 'Modernism', zh: '现代主义', description: 'The invitation, booking details and sessions each occupy a distinct rectangular module.' },
+  classicism: { name: 'Classicism', zh: '古典主义', description: 'A centered serif invitation, oval photograph and paired rules share one axis.' },
+  'art-deco': { name: 'Art Deco', zh: '装饰艺术', description: 'Stepped corners, parallel rules and widely spaced capitals frame the invitation.' }
+} as const;
+
+export type VisualStyle = keyof typeof visualStyles;
+export function resolveStyle(input: unknown, fallback: VisualStyle = 'swiss'): VisualStyle {
+  return typeof input === 'string' && Object.hasOwn(visualStyles, input) ? input as VisualStyle : fallback;
+}
+
 export type Mode = 'dark' | 'light';
 export type Appearance = Readonly<{ palette: Palette; mode: Mode }>;
 type Candidate = { palette?: unknown; mode?: unknown };
@@ -55,8 +69,9 @@ export function connect(root: HTMLElement, persistent = true) {
     root.dispatchEvent(new CustomEvent('prism:appearance', { detail: current }));
   }
   function syncURL(next: Appearance) {
-    if (!params.has('palette') && !params.has('mode')) return;
-    try { history.replaceState(history.state, '', appearanceURL(new URL(location.href), next)); } catch { /* File URLs may limit history changes. */ }
+    const url = new URL(location.href);
+    if (!url.searchParams.has('palette') && !url.searchParams.has('mode')) return;
+    try { history.replaceState(history.state, '', appearanceURL(url, next)); } catch { /* File URLs may limit history changes. */ }
   }
   function onStorage(event: StorageEvent) {
     if (event.key === null || event.key === preferenceKey || event.key === legacyKey) {
