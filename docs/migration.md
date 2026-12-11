@@ -9,16 +9,28 @@
 
 ## 运行检查
 
+从干净的克隆开始，在仓库根目录安装依赖并构建一次。首次运行浏览器验证时需要安装测试用的 Chromium。
+
 ```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm exec playwright install chromium
 pnpm check
 pnpm check:studio
 pnpm check:styles
-pnpm build:examples
 pnpm check:templates
-pnpm audit:page http://127.0.0.1:4173/examples/frameworks/react/index.html#data
 ```
 
-浏览器检查使用 Playwright Chromium。首次使用可运行 `pnpm exec playwright install chromium`。已有 Chrome 时也可以设置 `PRISM_BROWSER_CHANNEL=chrome`。三个 `check:` 浏览器命令默认打开本地文件，传入预览服务地址即可覆盖 HTTP。
+三个 `check:` 浏览器命令默认打开本地文件。`check:studio` 验证主题、组件状态和仪表盘布局，`check:styles` 验证六种风格与八种外观的 48 种组合，`check:templates` 验证框架页面导航、表单和状态保留。使用已有的 Chrome 时可以把环境变量 `PRISM_BROWSER_CHANNEL` 设为 `chrome`。
+
+要验证 HTTP 入口，在一个终端运行 `pnpm dev`，在另一个终端执行以下命令。
+
+```sh
+pnpm check:studio http://127.0.0.1:4173/
+pnpm check:styles http://127.0.0.1:4173/
+pnpm check:templates http://127.0.0.1:4173/
+pnpm audit:page "http://127.0.0.1:4173/examples/frameworks/react/index.html#data"
+```
 
 `audit:page` 可一次传入多个页面 URL 或 HTML 文件路径，在 320、768、1440 像素检查整页横向溢出、一级标题、交互控件的可访问名称及脚本异常。结果标注页面与宽度，有发现时返回非零退出码。键盘操作顺序、复杂图表阅读和业务正确性需结合具体页面验证。
 

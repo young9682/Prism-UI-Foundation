@@ -4,14 +4,24 @@ Prism 提供四套深浅配色、六种内容页版式，以及 HTML、React 和
 
 ## 运行 Studio
 
-在仓库根目录执行以下命令。
+首次使用时，先克隆公开仓库，再安装锁文件中记录的依赖。已验证的环境为 Node.js 26.14.0 和 pnpm 12.26.0。
 
 ```sh
-pnpm install
+git clone https://github.com/young9682/Prism-UI-Foundation.git
+cd Prism-UI-Foundation
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-打开 `http://127.0.0.1:4173/studio/#templates` 选择业务页面。这个命令会构建适配器、模板和文档。修改组件或业务模板后运行 `pnpm build:examples`，刷新预览即可。修改本文档时，`pnpm docs:dev` 可启动带热更新的文档服务。
+`pnpm dev` 构建适配器、框架模板和文档，再在 4173 端口启动预览。运行后可从三个入口进入。
+
+| 本地入口 | 用途 |
+| --- | --- |
+| [Studio](http://127.0.0.1:4173/studio/) | 对照主题、组件和布局，打开六个业务模板 |
+| [CloudOps](http://127.0.0.1:4173/) | 操作仪表盘、趋势图和事件详情 |
+| [文档站](http://127.0.0.1:4173/guide/) | 阅读和搜索接入指南 |
+
+克隆后，直接打开 `index.html`、`studio/index.html` 或 `examples/open-day/index.html` 也能体验原生 HTML 示例。React 和 Vue 模板需要先执行 `pnpm build:examples` 或 `pnpm dev`。修改框架组件或模板后，再次执行 `pnpm build:examples` 并刷新页面。编辑文档时，`pnpm docs:dev` 可启动带热更新的文档服务。
 
 ## 初始化一个项目
 
@@ -25,4 +35,4 @@ pnpm init:page ../my-vue-app --framework vue
 
 HTML 项目可以直接打开 `index.html`。React 和 Vue 项目包含独立的 pnpm 工作区、Foundation 和所选适配器。在目标目录运行 `pnpm install`、`pnpm dev` 进行开发，运行 `pnpm build` 验证类型并构建可部署页面。三个起步页都提供能操作的颜色模式切换和容量表，也都带有指向自己源文件的项目级 `prism-frontend` Skill。
 
-[组件接入](./integration) · [业务模板](./templates) · [迁移与检查](./migration)
+[Studio 工作台](./studio.md) · [组件接入](./integration.md) · [业务模板](./templates.md) · [迁移与检查](./migration.md)
