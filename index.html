@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-palette="graphite" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,11 +7,11 @@
   <meta name="description" content="An interactive CloudOps dashboard built with the Prism Graphite design system.">
   <title>CloudOps · Prism UI Foundation</title>
   <link rel="icon" href="./demo/mark.svg" type="image/svg+xml">
+  <script src="./packages/foundation/theme.browser.js"></script>
   <script>
-    try {
-      const theme = localStorage.getItem('prism.graphite.mode');
-      if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
-    } catch { /* The dashboard also works without browser storage. */ }
+    const embeddedStudio = parent !== window && new URLSearchParams(location.search).get('embed') === 'studio';
+    if (embeddedStudio) document.documentElement.dataset.embedded = 'studio';
+    const dashboardTheme = PrismTheme.connect(document.documentElement, !embeddedStudio);
   </script>
   <link rel="stylesheet" href="./packages/foundation/tokens.css">
   <link rel="stylesheet" href="./packages/foundation/components.css">
@@ -19,6 +19,7 @@
   <script defer src="./demo/data.js"></script>
   <script defer src="./demo/chart.js"></script>
   <script defer src="./demo/app.js"></script>
+  <script defer src="./demo/appearance.js"></script>
 </head>
 <body class="pr-app">
   <a class="skip-link pr-control" href="#dashboard">Skip to dashboard</a>
@@ -64,7 +65,7 @@
         <a href="#infrastructure" aria-label="Infrastructure" title="Infrastructure"><svg class="pr-icon" aria-hidden="true"><use href="#i-server"/></svg><span>Infrastructure</span></a>
         <a href="#incidents" aria-label="Services" title="Services"><svg class="pr-icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Services</span></a>
       </nav>
-      <div class="sidebar-foot"><svg class="pr-icon" aria-hidden="true"><use href="#i-layers"/></svg><div>Prism UI Foundation<small>Demo workspace</small></div></div>
+      <a class="sidebar-foot" id="studio-link" href="./studio/index.html" aria-label="Open Design System Studio" title="Open Design System Studio"><svg class="pr-icon" aria-hidden="true"><use href="#i-layers"/></svg><div>Design System Studio<small>Prism UI Foundation</small></div></a>
     </dialog>
 
     <main id="dashboard" tabindex="-1">

@@ -10,7 +10,7 @@
 .pr-app :is(button, input, select) { font: inherit; color: inherit; }
 .pr-app button { cursor: pointer; }
 .pr-app :is(button, a, input, select, [tabindex]):focus-visible {
-  outline: 2px solid var(--pr-focus);
+  outline: var(--pr-focus-width) solid var(--pr-focus);
   outline-offset: 3px;
 }
 .pr-app [hidden] { display: none !important; }
@@ -27,7 +27,7 @@
 }
 .pr-panel {
   min-width: 0;
-  border: 1px solid var(--pr-line);
+  border: var(--pr-border-width) solid var(--pr-line);
   border-radius: var(--pr-radius-panel);
   background: linear-gradient(125deg, var(--pr-panel-light), transparent 60%), var(--pr-surface);
   box-shadow: var(--pr-shadow);
@@ -58,6 +58,29 @@
   transition: background-color var(--pr-fast), color var(--pr-fast), border-color var(--pr-fast);
 }
 .pr-control { padding: 0 var(--pr-space-3); }
+.pr-control.pr-primary {
+  border-color: var(--pr-accent);
+  background: var(--pr-accent);
+  color: var(--pr-on-accent);
+  font-weight: 600;
+}
+.pr-app .pr-control.pr-primary:hover:not(:disabled) {
+  background: var(--pr-accent);
+  color: var(--pr-on-accent);
+  box-shadow: 0 0 0 2px var(--pr-accent-soft);
+}
+.pr-field {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.38rem;
+  padding: .42rem .7rem;
+  border: var(--pr-border-width) solid var(--pr-line);
+  border-radius: var(--pr-radius-control);
+  background: var(--pr-surface);
+  color: var(--pr-text);
+}
+.pr-field::placeholder { color: var(--pr-muted); }
+.pr-field[aria-invalid="true"] { border-color: var(--pr-danger); }
 .pr-icon-button { width: 2.2rem; padding: 0; }
 .pr-app :is(.pr-control, .pr-icon-button, .pr-segment button):hover:not(:disabled) {
   background: var(--pr-hover);

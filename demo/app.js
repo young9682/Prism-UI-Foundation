@@ -14,19 +14,6 @@
   const activityRead = new Set();
   const visibleIncidents = () => cloudOpsDemo.incidents(environment, period);
 
-  function applyTheme(mode, persist = false) {
-    document.documentElement.dataset.theme = mode;
-    document.querySelectorAll('[data-mode]').forEach(button => button.setAttribute('aria-pressed', button.dataset.mode === mode));
-    if (persist) {
-      try { localStorage.setItem('prism.graphite.mode', mode); } catch { /* Storage is optional. */ }
-    }
-  }
-  applyTheme(document.documentElement.dataset.theme);
-  document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => applyTheme(button.dataset.mode, true)));
-  window.addEventListener('storage', event => {
-    if (event.key === 'prism.graphite.mode') applyTheme(event.newValue === 'light' ? 'light' : 'dark');
-  });
-
   const trend = (direction, value) => `<span class="trend">${icon(direction)}${value}</span><span>vs. last week</span>`;
   function renderSummary(model) {
     const cards = [
@@ -150,7 +137,7 @@
     section.scrollIntoView({ block: 'start' });
     setActiveSection();
   }
-  sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', event => {
+  sidebar.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     navigate(link.hash.slice(1));
