@@ -1,49 +1,77 @@
-# Prism UI Foundation
+# Luminous Verse
 
-用同一套设计变量，可以搭出一张逐项读数的云监控仪表盘，也可以给一场实验室开放日排出六种版式。Prism 把这些页面放进可交互的 Studio，配套提供 **HTML、React 19 和 Vue 3** 起步项目，让你把选好的设计带回自己的应用。
+**一套设计系统，四套深浅配色，六种版式。**
 
-[快速开始](#快速开始) · [六种风格总览](output/playwright/visual-styles.png) · [组件 API](docs/integration.md) · [业务模板](docs/templates.md)
+Luminous Verse 为 **HTML、React 19 和 Vue 3** 提供可交互的设计工作台和业务模板。用同一份内容比较排版，用同一组数据检查图表和表格，再从选好的模板开始搭建自己的页面。
 
-![两个实际运行的 Prism 页面。左侧是石墨深色的 CloudOps 性能图和指标卡，右侧是鼠尾草浅色的瑞士国际主义开放日邀请页。](output/playwright/readme-preview.png)
+[快速开始](#快速开始) · [六种版式](#同一场开放日六种版式) · [业务模板](#六个业务模板) · [组件接入](docs/integration.md) · [迁移与检查](docs/migration.md)
+
+![CloudOps 深色监控仪表盘与浅色实验室开放日邀请页并排展示](output/playwright/readme-preview.png)
 
 ## 快速开始
 
-在装有 Git、Node.js 和 pnpm 的环境运行以下命令。项目已用 Node.js 26.14.0 和 pnpm 12.26.0 验证。
+**只想看效果？** 下载或克隆仓库后，用浏览器打开 `studio/index.html`。配色、仪表盘和开放日示例都能离线体验。也可以直接打开根目录的 `index.html` 操作 CloudOps。
+
+**需要 React、Vue 模板和本地文档？** 准备好 Git、Node.js 和 pnpm，运行以下命令。
 
 ```sh
-git clone https://github.com/young9682/Prism-UI-Foundation.git
-cd Prism-UI-Foundation
+git clone https://github.com/young9682/luminous-verse.git
+cd luminous-verse
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-服务启动后，进入 **Templates** 选择业务页面，或打开 **Styles** 把两种版式放在一起看。[本地模板目录](http://127.0.0.1:4173/studio/#templates) · [本地风格对照](http://127.0.0.1:4173/studio/?palette=sage&mode=light&style=swiss&compare=romanticism#styles)
+启动后打开 [Studio](http://127.0.0.1:4173/studio/) · [CloudOps](http://127.0.0.1:4173/) · [本地文档](http://127.0.0.1:4173/guide/)。这些链接都指向你的电脑。
 
-如果只想先看效果，克隆后直接用浏览器打开根目录的 `index.html` 即可操作 CloudOps 仪表盘。配色、布局和开放日风格对照也可以从 `studio/index.html` 离线体验。
+已有旧版仓库的本地副本？在仓库根目录运行 `git remote set-url origin https://github.com/young9682/luminous-verse.git` 即可更新远端地址。已有的 `@prism-ui/*` 导入路径保持不变。
 
-## 在 Studio 里试什么
+## 同一场开放日，六种版式
 
-| 想看什么 | 可以这样试 |
+先看下图里的日期 **20**。瑞士国际主义把它放在单独的一列，向下就是时间和报名入口。浪漫主义让标题落在照片的暗部，日期跟在邀请文字之后。古典主义把标题、椭圆照片和日期放在同一条中轴线上。
+
+![同一张光学工作台照片在瑞士国际主义、浪漫主义、自然主义、现代主义、古典主义和装饰艺术中的六种排法](output/playwright/visual-styles.png)
+
+在 **Styles** 里打开 **Compare**，再点 **Grayscale**，试试看去掉颜色后，你最先看到的是标题、照片还是日期。选好一个参观场次后，切换版式仍能看到相同的选择。
+
+[本地并排对照](http://127.0.0.1:4173/studio/?palette=sage&mode=light&style=swiss&compare=romanticism#styles) · [共享页面结构](examples/open-day/open-day.js) · [版式 CSS](packages/foundation/editorial.css) · [光学工作台照片来源 NIST](https://www.nist.gov/image/optical-table)
+
+## 从配色到仪表盘
+
+| 配色 | 主色与底色 | 参数 |
+| --- | --- | --- |
+| Graphite | 海军蓝、石墨灰、蓝紫 | `graphite` |
+| Cloud Light | 银灰、石板蓝 | `cloud` |
+| Sage Studio | 暖象牙白、鼠尾草绿 | `sage` |
+| Midnight Terminal | 炭黑、翡翠绿 | `midnight` |
+
+四套配色都支持 **Light / Dark**。每种外观共用 38 个语义变量。在 **Foundations** 搜索 `chart-`，点击色块就能复制图表变量。切到 **Components**，可以用同一组颜色检查表单、用量条和事件优先级。
+
+| [CloudOps · 深色](output/playwright/graphite-dark.png) | [CloudOps · 浅色](output/playwright/graphite-light.png) |
 | --- | --- |
-| 同一页换深浅色，内容是否还好读 | 在 **Foundations** 里轮流切换四套配色和 Light / Dark，查看文字、边框、图表的 38 个语义 Token，点击色块即可复制变量。 |
-| 两张卡片的底边有没有对齐 | 在 **Layouts** 里选 Desktop 与 Aligned rows，点 **Inspect capacity**，看容量卡与事件表底边相差多少像素。再切到 Phone 查看两块内容的阅读顺序。 |
-| 去掉颜色，还能认出版式吗 | 在 **Styles** 里对照瑞士国际主义和浪漫主义，打开 **Grayscale**。相同的日期、照片和日程，一版用日期列组织阅读，另一版让标题进入照片暗部。 |
+| ![石墨深色仪表盘](output/playwright/graphite-dark.png) | ![石墨浅色仪表盘](output/playwright/graphite-light.png) |
 
-开放日还提供自然主义、现代主义、古典主义和装饰艺术四个版本。图中的光学工作台照片来自 NIST。[工作台使用指南](docs/studio.md) · [照片出处](https://www.nist.gov/image/optical-table)
+在 **Layouts** 选择 **Desktop → Aligned rows → Inspect capacity**，预览区会显示事件表和容量卡的底边差值。切到 **Phone** 查看单列顺序，再用左右方向键逐点读取趋势图。
+
+[Studio 操作指南](docs/studio.md) · [布局预览截图](output/playwright/studio-layout-sage.png) · [设计变量源文件](packages/foundation/tokens.json)
 
 ## 六个业务模板
 
-| 实现 | 页面 | 可复用的交互 |
-| --- | --- | --- |
-| HTML | CloudOps 仪表盘 | 切换环境与时间范围，用键盘读取趋势图，查看事件详情。[示例源码](index.html) |
-| React 19 | 数据管理、服务详情 | 搜索服务、按状态筛选、分页和关注服务。从详情返回时保留原来的筛选与页码。[React 模板](examples/frameworks/react) |
-| Vue 3 | 团队工作区、设置、账户 | 添加成员、修改角色和工作区偏好，用演示码体验注册、登录与退出。[Vue 模板](examples/frameworks/vue) |
+在 [本地模板目录](http://127.0.0.1:4173/studio/#templates) 选择页面，当前配色和深浅模式会一起带过去。
 
-这些页面使用本地示例数据。两个框架适配器提供相同的七个组件，从主题容器、按钮和输入框，到表格和用量条都共用 Foundation 的样式。[接入现有项目](docs/integration.md)
+| 技术 | 页面与源码 | 可以试的操作 |
+| --- | --- | --- |
+| HTML | [监控仪表盘](index.html) | 切换环境和时间范围，查看曲线读数与事件详情 |
+| React 19 | [服务目录](examples/frameworks/react/DataManagement.tsx) | 搜索 `Messaging`，再按健康状态筛选 |
+| React 19 | [服务详情](examples/frameworks/react/Detail.tsx) | 关注服务、检查容量，返回列表查看之前的筛选 |
+| Vue 3 | [团队工作区](examples/frameworks/vue/Workspace.vue) | 添加成员，修改角色，检查重复邮箱提示 |
+| Vue 3 | [设置](examples/frameworks/vue/Settings.vue) | 保存时区，回到团队页查看变化 |
+| Vue 3 | [账户](examples/frameworks/vue/Authentication.vue) | 使用页面提供的演示码注册、登录和退出 |
+
+模板使用本地示例数据。账户页只演示交互流程。接入真实应用时，身份校验、权限和数据读写需要由自己的服务端处理。[模板与数据入口](docs/templates.md)
 
 ## 生成自己的项目
 
-在 Prism 仓库根目录运行以下命令，即可得到一个独立的 React 项目。
+在仓库根目录运行以下命令，生成独立的 React 项目。
 
 ```sh
 pnpm init:page ../my-console --framework react
@@ -52,8 +80,10 @@ pnpm install
 pnpm dev
 ```
 
-将 `react` 换为 `vue` 可生成 Vue 3 项目，换为 `html` 则可以直接打开生成的 `index.html`。三种起步项目都附带指向自身源文件的 `prism-frontend` Skill。[起步指南](docs/index.md) · [项目 Skill](.agents/skills/prism-frontend/SKILL.md)
+将 `react` 换成 `vue` 可生成 Vue 3 项目。选择 `html` 时，只需执行第一条命令，随后直接打开生成的 `index.html`。每个项目都附带指向自身源码的 [prism-frontend Skill](.agents/skills/prism-frontend/SKILL.md)。
 
-开发时，`pnpm check` 检查类型和主题对比度。Playwright 检查覆盖布局、风格对照、键盘操作和模板交互，`pnpm audit:page` 也可检查你自己的页面。[迁移与验证](docs/migration.md)
+已有项目可以从 [组件接入指南](docs/integration.md) 开始。在 Luminous Verse 仓库运行 `pnpm check` 检查类型和颜色对比度，或用 `pnpm audit:page` 检查页面在三种宽度下的横向溢出、控件名称和脚本异常。[完整验证步骤](docs/migration.md)
 
-作者为 young86。
+---
+
+**young86**

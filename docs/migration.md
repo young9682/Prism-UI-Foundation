@@ -36,4 +36,4 @@ pnpm audit:page "http://127.0.0.1:4173/examples/frameworks/react/index.html#data
 
 ## 更新已有项目
 
-起步项目保留生成时使用的 Prism 包版本。在新目录用目标版本重新生成同框架起步项目，对照 `packages/foundation` 和适配器的变更，再将需要的更新带回业务仓库。用原来的业务路径和检查命令复验。
+起步项目保留生成时使用的 Luminous Verse 包版本。在新目录用目标版本重新生成同框架起步项目，对照 `packages/foundation` 和适配器的变更，再将需要的更新带回业务仓库。用原来的业务路径和检查命令复验。

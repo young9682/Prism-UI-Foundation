@@ -95,7 +95,7 @@ try {
   await page.getByRole('tab', { name: 'Templates', selected: true }).waitFor();
   if (base.protocol !== 'file:') {
     await page.locator('#guide-link').click();
-    await page.getByRole('heading', { name: /^开始使用 Prism/, level: 1 }).waitFor();
+    await page.getByRole('heading', { name: /^开始使用 Luminous Verse/, level: 1 }).waitFor();
     await page.locator('.VPSidebar').getByText('组件接入', { exact: true }).click();
     await page.getByRole('heading', { name: /^接入主题和组件/, level: 1 }).waitFor();
     assert.equal(await page.locator('meta[name="author"]').getAttribute('content'), 'young86');

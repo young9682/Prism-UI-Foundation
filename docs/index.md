@@ -1,14 +1,14 @@
-# 开始使用 Prism
+# 开始使用 Luminous Verse
 
-Prism 提供四套深浅配色、六种内容页版式，以及 HTML、React 和 Vue 3 页面。要看组件在不同屏宽下的效果，可以运行 Studio。要在新项目里使用同一套组件，可以从独立起步项目开始。
+Luminous Verse 提供四套深浅配色、六种内容页版式，以及 HTML、React 和 Vue 3 页面。要看组件在不同屏宽下的效果，可以运行 Studio。要在新项目里使用同一套组件，可以从独立起步项目开始。
 
 ## 运行 Studio
 
 首次使用时，先克隆公开仓库，再安装锁文件中记录的依赖。已验证的环境为 Node.js 26.14.0 和 pnpm 12.26.0。
 
 ```sh
-git clone https://github.com/young9682/Prism-UI-Foundation.git
-cd Prism-UI-Foundation
+git clone https://github.com/young9682/luminous-verse.git
+cd luminous-verse
 pnpm install --frozen-lockfile
 pnpm dev
 ```
@@ -25,7 +25,7 @@ pnpm dev
 
 ## 初始化一个项目
 
-从 Prism 仓库运行其中一个命令。目标可以位于仓库外，工具会在写入前检查目标文件。
+从 Luminous Verse 仓库运行其中一个命令。目标可以位于仓库外，工具会在写入前检查目标文件。
 
 ```sh
 pnpm init:page ../my-site --framework html

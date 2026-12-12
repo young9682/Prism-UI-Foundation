@@ -33,7 +33,7 @@ if (framework === 'html') {
   const devDependencies = { vite: base.devDependencies.vite, typescript: base.devDependencies.typescript,
     ...(framework === 'vue' ? { '@vitejs/plugin-vue': base.devDependencies['@vitejs/plugin-vue'], 'vue-tsc': base.devDependencies['vue-tsc'] } : example.devDependencies) };
   const checker = framework === 'vue' ? 'vue-tsc --noEmit' : 'tsc --noEmit';
-  files.set('package.json', json({ name: 'prism-starter', version: '0.1.0', private: true, type: 'module', author: 'young86',
+  files.set('package.json', json({ name: 'luminous-verse-starter', version: '0.1.0', private: true, type: 'module', author: 'young86',
     scripts: { dev: 'vite', check: checker, build: checker + ' && vite build' }, dependencies, devDependencies }));
   const { compilerOptions } = JSON.parse(await readFile(join(root, 'tsconfig.adapters.json'), 'utf8'));
   files.set('tsconfig.json', json({ compilerOptions: { ...compilerOptions, declaration: false, noEmit: true }, include: ['src'] }));

@@ -1,6 +1,6 @@
 # 接入主题和组件
 
-Prism 的组件以本地 pnpm workspace 包交付。新项目可以用 `pnpm init:page` 直接生成包含所需包的工作区。[生成起步项目](./index.md)
+Luminous Verse 的组件以本地 pnpm workspace 包交付。新项目可以用 `pnpm init:page` 直接生成包含所需包的工作区。[生成起步项目](./index.md)
 
 ## 原生 HTML
 
@@ -23,14 +23,14 @@ HTML 起步项目会生成 `prism/` 目录，里面有主题变量、组件样�
 
 ## 框架项目的公共样式
 
-在已有的 Prism 工作区中，将 `@prism-ui/foundation` 和所选适配器（`@prism-ui/react` 或 `@prism-ui/vue`）声明为应用的 `workspace:*` 依赖。仓库根目录的 `pnpm build:adapters` 生成 ESM 和类型声明，生成的起步项目则已经带有可用的本地包。在应用入口引入以下两份 CSS。
+在已有的 Luminous Verse 工作区中，将 `@prism-ui/foundation` 和所选适配器（`@prism-ui/react` 或 `@prism-ui/vue`）声明为应用的 `workspace:*` 依赖。仓库根目录的 `pnpm build:adapters` 生成 ESM 和类型声明，生成的起步项目则已经带有可用的本地包。在应用入口引入以下两份 CSS。
 
 ```ts
 import '@prism-ui/foundation/tokens.css'
 import '@prism-ui/foundation/components.css'
 ```
 
-复用样式时，画布、侧栏和面板分别使用对应的中性色层级，选中态使用当前主题的强调色。健康和异常状态同时显示文字。桌面仪表盘将性能图与资源面板同排，事件表与容量面板同排，窄屏按图表、资源、事件、容量的顺序阅读。[仪表盘布局源码](https://github.com/young9682/Prism-UI-Foundation/blob/main/demo/layout.css)
+复用样式时，画布、侧栏和面板分别使用对应的中性色层级，选中态使用当前主题的强调色。健康和异常状态同时显示文字。桌面仪表盘将性能图与资源面板同排，事件表与容量面板同排，窄屏按图表、资源、事件、容量的顺序阅读。[仪表盘布局源码](https://github.com/young9682/luminous-verse/blob/main/demo/layout.css)
 
 ## React 19
 
@@ -84,4 +84,4 @@ const name = ref('API Gateway')
 
 ## 复用开放日的版式
 
-活动页还会引入 `@prism-ui/foundation/editorial.css`。把 `pr-edition` 和 `data-style` 放在包住整篇内容的容器上，配色和深浅模式从父级继承。版式按容器宽度调整，同一页也可以并排放两种风格。公共目录 `visualStyles` 和参数解析函数 `resolveStyle` 均从 `@prism-ui/foundation/theme` 导出。[六种风格的参数](./studio.md) · [开放日共享模板源码](https://github.com/young9682/Prism-UI-Foundation/blob/main/examples/open-day/open-day.js)
+活动页还会引入 `@prism-ui/foundation/editorial.css`。把 `pr-edition` 和 `data-style` 放在包住整篇内容的容器上，配色和深浅模式从父级继承。版式按容器宽度调整，同一页也可以并排放两种风格。公共目录 `visualStyles` 和参数解析函数 `resolveStyle` 均从 `@prism-ui/foundation/theme` 导出。[六种风格的参数](./studio.md) · [开放日共享模板源码](https://github.com/young9682/luminous-verse/blob/main/examples/open-day/open-day.js)

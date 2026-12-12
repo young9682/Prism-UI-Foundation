@@ -1,5 +1,5 @@
 export const palettes = {
-  graphite: 'Prism Graphite',
+  graphite: 'Graphite',
   cloud: 'Cloud Light',
   sage: 'Sage Studio',
   midnight: 'Midnight Terminal'

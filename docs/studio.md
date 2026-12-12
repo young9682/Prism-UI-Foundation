@@ -1,10 +1,10 @@
 # Studio 工作台
 
-顶部的四张卡片控制配色，Light 和 Dark 控制明暗。可以先固定一套配色比较布局，再固定布局比较模式。首次打开默认使用 Prism Graphite 深色。浏览器允许本地存储时会记住外观，Studio 打开的示例链接也会带上当前配色和模式。
+顶部的四张卡片控制配色，Light 和 Dark 控制明暗。可以先固定一套配色比较布局，再固定布局比较模式。首次打开默认使用 Graphite 深色。浏览器允许本地存储时会记住外观，Studio 打开的示例链接也会带上当前配色和模式。
 
 | 配色 | 主要颜色 | `data-palette` |
 | --- | --- | --- |
-| Prism Graphite | 海军蓝、石墨灰、低饱和蓝紫 | `graphite` |
+| Graphite | 海军蓝、石墨灰、低饱和蓝紫 | `graphite` |
 | Cloud Light | 银灰、石板蓝 | `cloud` |
 | Sage Studio | 暖象牙白、鼠尾草绿 | `sage` |
 | Midnight Terminal | 炭黑、翡翠绿 | `midnight` |
@@ -26,7 +26,7 @@
 | Phone | 390 × 844 像素 |
 | Fit | 使用可用宽度，最窄模拟到 320 像素 |
 
-选 **Desktop → Aligned rows → Inspect capacity**，可以读到容量卡与事件表的底边差值。切到 **Phone** 后内容按单列排列。在仪表盘内切换 Production 和 Staging 可查看两组示例数据，时间筛选作用于趋势和已恢复事件。趋势图支持指针、触摸和左右方向键。[鼠尾草浅色布局截图](https://github.com/young9682/Prism-UI-Foundation/blob/main/output/playwright/studio-layout-sage.png)
+选 **Desktop → Aligned rows → Inspect capacity**，可以读到容量卡与事件表的底边差值。切到 **Phone** 后内容按单列排列。在仪表盘内切换 Production 和 Staging 可查看两组示例数据，时间筛选作用于趋势和已恢复事件。趋势图支持指针、触摸和左右方向键。[鼠尾草浅色布局截图](https://github.com/young9682/luminous-verse/blob/main/output/playwright/studio-layout-sage.png)
 
 ## 用同一页比较六种风格
 

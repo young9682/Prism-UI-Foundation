@@ -1,5 +1,5 @@
 export declare const palettes: {
-    readonly graphite: "Prism Graphite";
+    readonly graphite: "Graphite";
     readonly cloud: "Cloud Light";
     readonly sage: "Sage Studio";
     readonly midnight: "Midnight Terminal";

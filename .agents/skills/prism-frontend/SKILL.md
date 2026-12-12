@@ -1,11 +1,11 @@
 ---
 name: prism-frontend
-description: 使用 Prism 初始化 HTML、React 或 Vue 页面，迁移和检查已有界面，复用监控、管理和内容模板，在 Studio 核对主题与布局。
+description: 使用 Luminous Verse 初始化 HTML、React 或 Vue 页面，迁移和检查已有界面，复用监控、管理和内容模板，在 Studio 核对主题与布局。
 metadata:
   author: young86
 ---
 
-# Prism 页面
+# Luminous Verse 页面
 
 设计值维护在 [Token 源文件](../../../packages/foundation/tokens.json)。页面加载 [生成的主题 CSS](../../../packages/foundation/tokens.css) 和 [基础组件](../../../packages/foundation/components.css)。在 [Studio](../../../studio/index.html) 里可以查看每种外观的实际值和组件样例。
 
@@ -18,6 +18,6 @@ metadata:
 
 ## 初始化、迁移与审查
 
-- 初始化新项目时，在 Prism 根目录运行 `pnpm init:page <目标目录> --framework html|react|vue`，按项目语言选取一个框架值。框架项目在目标目录执行 `pnpm install` 和 `pnpm build`。[起步项目](../../../docs/index.md)
+- 初始化新项目时，在 Luminous Verse 根目录运行 `pnpm init:page <目标目录> --framework html|react|vue`，按项目语言选取一个框架值。框架项目在目标目录执行 `pnpm install` 和 `pnpm build`。[起步项目](../../../docs/index.md)
 - 搭建业务页面时，先在 Studio 的 Templates 页运行最接近的模板。React 服务目录和详情、Vue 工作区、设置和账户均可单独打开。优先使用适配器的原生事件、表单和表格语义。[组件 API](../../../docs/integration.md) · [模板源文件](../../../docs/templates.md)
 - 迁移时先记录并重走同一条业务路径，逐步映射语义颜色、控件和布局。审查时运行 `pnpm audit:page <页面地址或文件>`，再用键盘核对真实操作并验证业务状态。升级时对照新生成的同框架起步项目。[迁移与验证](../../../docs/migration.md)

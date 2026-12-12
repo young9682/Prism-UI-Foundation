@@ -11,7 +11,7 @@ exports.applyAppearance = applyAppearance;
 exports.appearanceURL = appearanceURL;
 exports.connect = connect;
 exports.palettes = {
-    graphite: 'Prism Graphite',
+    graphite: 'Graphite',
     cloud: 'Cloud Light',
     sage: 'Sage Studio',
     midnight: 'Midnight Terminal'
