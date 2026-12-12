@@ -1,5 +1,7 @@
 # Luminous Verse
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 **十一套视觉预设，八套深浅配色，六个业务模板。**
 
 Luminous Verse 为 **HTML、React 19 和 Vue 3** 提供可交互的设计工作台和业务模板。用同一份内容比较排版，用同一组数据检查图表和表格，再从选好的模板开始搭建自己的页面。
@@ -96,6 +98,10 @@ pnpm dev
 
 已有项目可以从 [组件接入指南](docs/integration.md) 开始。在 Luminous Verse 仓库运行 `pnpm check` 检查类型和颜色对比度，或用 `pnpm audit:page` 检查页面在三种宽度下的横向溢出、控件名称和脚本异常。[完整验证步骤](docs/migration.md)
 
----
+## 许可证
 
-**young86**
+Luminous Verse 的原创代码、模板与图形采用 [Apache License 2.0](LICENSE)，允许商用、修改和再分发。再分发时请附上许可证，保留适用的版权与 [NOTICE](NOTICE) 声明，并在修改过的文件中显著标明改动。
+
+内置字体和开放日照片的许可与来源见[第三方素材说明](THIRD_PARTY_NOTICES.md)。
+
+Copyright © 2026 young86

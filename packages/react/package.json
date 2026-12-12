@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "author": "young86",
+  "license": "Apache-2.0",
   "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
   "dependencies": { "@prism-ui/foundation": "workspace:*" },
   "peerDependencies": { "react": "^19.0.0" },

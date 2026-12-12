@@ -13,6 +13,7 @@ const target = resolve(args[0]), framework = args[2] || 'html';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const files = new Map();
 const copy = async (from, to) => files.set(to, await readFile(join(root, from)));
+for (const file of ['LICENSE', 'NOTICE']) await copy(file, file);
 const assets = framework === 'html' ? 'prism/' : 'packages/foundation/';
 for (const file of ['specimen.svg', 'crest.svg', 'seal.svg', 'vine.svg', 'rake.svg',
   ...(await readdir(join(root,'packages/foundation/fonts'))).filter(f => /\.(woff2|txt)$/.test(f)).map(f => 'fonts/' + f)]) {
@@ -38,7 +39,7 @@ if (framework === 'html') {
   const devDependencies = { vite: base.devDependencies.vite, typescript: base.devDependencies.typescript,
     ...(framework === 'vue' ? { '@vitejs/plugin-vue': base.devDependencies['@vitejs/plugin-vue'], 'vue-tsc': base.devDependencies['vue-tsc'] } : example.devDependencies) };
   const checker = framework === 'vue' ? 'vue-tsc --noEmit' : 'tsc --noEmit';
-  files.set('package.json', json({ name: 'luminous-verse-starter', version: '0.1.0', private: true, type: 'module', author: 'young86',
+  files.set('package.json', json({ name: 'luminous-verse-starter', version: '0.1.0', private: true, type: 'module', author: 'young86', license: base.license,
     scripts: { dev: 'vite', check: checker, build: checker + ' && vite build' }, dependencies, devDependencies }));
   const { compilerOptions } = JSON.parse(await readFile(join(root, 'tsconfig.adapters.json'), 'utf8'));
   files.set('tsconfig.json', json({ compilerOptions: { ...compilerOptions, declaration: false, noEmit: true }, include: ['src'] }));

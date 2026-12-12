@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "author": "young86",
+  "license": "Apache-2.0",
   "devDependencies": { "@types/react": "^19.2.0", "@types/react-dom": "^19.2.0" },
   "dependencies": {
     "@prism-ui/foundation": "workspace:*",
