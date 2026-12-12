@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="author" content="young86">
+  <title>风格图册 · Luminous Verse</title>
+  <link rel="icon" href="./prism.svg">
+  <link rel="stylesheet" href="../packages/foundation/tokens.css">
+  <link rel="stylesheet" href="./collection.css">
+  <script src="../packages/foundation/theme.browser.js"></script>
+  <script defer src="./collection.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="?view=gallery"><img src="./prism.svg" width="27" height="27" alt="">Luminous Verse</a>
+    <nav aria-label="图册操作">
+      <a href="./index.html#templates" id="studio">Studio ↗</a>
+      <a href="?view=gallery" id="browse">总览</a>
+      <a href="?preset=standard" id="resume" hidden>进入预览 ↗</a>
+      <button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M10 3v14"/></svg>并排对比</button>
+    </nav>
+  </header>
+  <main id="gallery" hidden>
+    <div class="intro">
+      <div><small>THE COLLECTION &nbsp; / &nbsp; 01—11</small><h1>风格图册</h1></div>
+      <div class="switcher" role="group" aria-label="缩略图场景">
+        <button data-sample="auto">推荐页</button><button data-sample="dashboard">仪表盘</button><button data-sample="workspace">团队</button>
+      </div>
+    </div>
+    <div id="sheets"></div>
+  </main>
+  <main id="viewer">
+    <aside>
+      <h1>风格图册 <small id="count"></small></h1>
+      <div id="choices" role="group" aria-label="视觉预设"></div>
+    </aside>
+    <section class="desk">
+      <div class="toolbar">
+        <select id="scene" aria-label="示例页面"></select>
+        <button id="gray" aria-pressed="false" title="隐藏颜色，对比版式和层级">灰度</button>
+        <div id="modes" role="group" aria-label="外观">
+          <button data-mode="auto">推荐</button><button data-mode="light">浅色</button><button data-mode="dark">深色</button>
+        </div>
+        <select id="size" aria-label="预览尺寸">
+          <option value="fit">自适应</option><option value="desktop">桌面 1440</option><option value="tablet">平板 768</option><option value="phone">手机 390</option>
+        </select>
+        <button id="zoom" aria-pressed="false" title="按原尺寸滚动查看">原尺寸</button>
+        <button id="focus" aria-pressed="false">隐藏侧栏</button>
+        <button id="guide" aria-expanded="false" aria-controls="notes">设计规范</button>
+      </div>
+      <div id="notes" hidden></div>
+      <div id="panes">
+        <article>
+          <div class="heading">
+            <strong id="primary"></strong>
+            <output></output>
+            <a target="_blank" rel="noopener">打开原页 ↗</a>
+          </div>
+          <div class="canvas"><iframe title="主预览"></iframe></div>
+          <p></p>
+        </article>
+        <article hidden>
+          <div class="heading">
+            <select id="other" aria-label="对照风格"></select>
+            <output></output>
+            <a target="_blank" rel="noopener">打开原页 ↗</a>
+          </div>
+          <div class="canvas"><iframe title="对照预览"></iframe></div>
+          <p></p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

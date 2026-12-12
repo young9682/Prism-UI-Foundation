@@ -32,6 +32,16 @@ import '@prism-ui/foundation/components.css'
 
 复用样式时，画布、侧栏和面板分别使用对应的中性色层级，选中态使用当前主题的强调色。健康和异常状态同时显示文字。桌面仪表盘将性能图与资源面板同排，事件表与容量面板同排，窄屏按图表、资源、事件、容量的顺序阅读。[仪表盘布局源码](https://github.com/young9682/luminous-verse/blob/main/demo/layout.css)
 
+### 应用预设
+
+使用 CloudOps 模板时，在页面布局样式之后引入 `@prism-ui/foundation/presets.css`。样式表中的版式规则使用模板的类名。框架的 `ThemeScope` 接收 `preset="fern"`，可再传入 `mode="dark"` 单独覆盖明暗。原生页面引入 `prism/presets.css` 和 `prism/theme.browser.js` 后可使用以下写法。
+
+```js
+const theme = PrismTheme.connect(document.documentElement)
+theme.set({ preset: 'spectrum' })
+theme.set({ mode: 'light' })
+```
+
 ## React 19
 
 ```tsx
@@ -84,4 +94,4 @@ const name = ref('API Gateway')
 
 ## 复用开放日的版式
 
-活动页还会引入 `@prism-ui/foundation/editorial.css`。把 `pr-edition` 和 `data-style` 放在包住整篇内容的容器上，配色和深浅模式从父级继承。版式按容器宽度调整，同一页也可以并排放两种风格。公共目录 `visualStyles` 和参数解析函数 `resolveStyle` 均从 `@prism-ui/foundation/theme` 导出。[六种风格的参数](./studio.md) · [开放日共享模板源码](https://github.com/young9682/luminous-verse/blob/main/examples/open-day/open-day.js)
+活动页还会引入 `@prism-ui/foundation/editorial.css`。把 `pr-edition` 和 `data-style` 放在包住整篇内容的容器上，配色和深浅模式从父级继承。版式按容器宽度调整，同一页也可以并排放两种风格。公共目录 `visualStyles` 和参数解析函数 `resolveStyle` 均从 `@prism-ui/foundation/theme` 导出。[各预设的参数](./studio.md) · [开放日共享模板源码](https://github.com/young9682/luminous-verse/blob/main/examples/open-day/open-day.js)

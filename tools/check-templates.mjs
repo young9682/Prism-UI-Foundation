@@ -9,7 +9,7 @@ try {
   page.setDefaultTimeout(7000);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
+  page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.location().url + ' ' + msg.text()); });
   page.on('request', req => { if (new URL(req.url()).origin !== base.origin) errors.push('External request ' + req.url()); });
   const button = name => page.getByRole('button', { name, exact: true });
   const link = name => page.getByRole('link', { name, exact: true });
@@ -19,18 +19,34 @@ try {
 
   await page.goto(new URL('studio/index.html#templates', base).href);
   assert.equal(await page.locator('#templates [data-template]').count(), 6);
+  for (const [width, columns] of [[320, 1], [480, 1], [768, 2], [1440, 3]]) {
+    await page.setViewportSize({ width, height: 960 });
+    assert.equal(await page.locator('.template-list').evaluate(list =>
+      getComputedStyle(list).gridTemplateColumns.split(' ').length), columns);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
   await button('Sage Studio').click();
   await button('Light').click();
+  await page.locator('[data-template]').first().evaluate(async link => {
+    const image = new Image();
+    image.src = getComputedStyle(link, '::before').backgroundImage.slice(5, -2);
+    await image.decode();
+    if (!image.src.endsWith('/sage-light.png')) throw new Error('Template previews did not follow the theme');
+  });
   await page.locator('#templates a').filter({ hasText: 'Data management' }).click();
   await heading('Service registry').waitFor();
   assert.equal(await page.locator('#app [data-palette]').getAttribute('data-palette'), 'sage');
   await setField('Find a service', 'Messaging');
   await page.getByLabel('Health', { exact: true }).selectOption('Watching');
   assert.equal(await page.getByRole('table').locator('tbody tr').count(), 1);
+  await page.getByLabel('Preset', { exact: true }).selectOption('cobalt');
   await button('Use dark mode').click();
+  assert.equal(await page.locator('#app [data-preset]').getAttribute('data-preset'), 'cobalt');
   assert.equal(await page.getByLabel('Find a service').inputValue(), 'Messaging');
   await link('Notification Delivery').click();
   await heading('Notification Delivery').waitFor();
+  await nav.getByText('Service detail').click();
+  assert.equal(new URL(page.url()).hash, '#detail/notification-delivery');
   assert.equal(await page.getByRole('meter').getAttribute('aria-valuenow'), '78');
   await button('Watch service').click();
   await page.goBack();
@@ -50,6 +66,7 @@ try {
   await nav.getByText('Team workspace').click();
   await heading('Team workspace').waitFor();
   assert.equal(await page.locator('#app [data-theme]').getAttribute('data-theme'), 'dark');
+  assert.equal(await page.locator('#app [data-preset]').getAttribute('data-preset'), 'cobalt');
   await setField('Name', 'Robin Lee'); await setField('Email', 'robin@example.test');
   await button('Add member').click();
   await page.getByLabel('Role for Robin Lee').selectOption('Editor');
@@ -58,6 +75,8 @@ try {
   assert.equal(await page.getByRole('table').locator('tbody tr').count(), 4);
   await nav.getByText('Settings').click();
   await setField('Workspace name', 'Photon Operations');
+  await page.locator('#preset').selectOption('ivory');
+  assert.equal(await page.locator('#app [data-preset]').getAttribute('data-preset'), 'ivory');
   await page.getByLabel('Palette', { exact: true }).selectOption('midnight');
   assert.equal(await page.getByLabel('Workspace name').inputValue(), 'Photon Operations');
   assert.equal(await page.locator('#app [data-palette]').getAttribute('data-palette'), 'midnight');
@@ -87,6 +106,8 @@ try {
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path + ' overflows at ' + width);
+      assert(await page.locator('.table-wrap:visible').evaluateAll(tables =>
+        tables.every(table => table.scrollWidth <= table.clientWidth + 1)), path + ' clips table data at ' + width);
     }
   }
   await page.goto(new URL('examples/frameworks/react/index.html#detail/missing', base).href);

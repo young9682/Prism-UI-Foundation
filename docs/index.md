@@ -1,6 +1,6 @@
 # 开始使用 Luminous Verse
 
-Luminous Verse 提供四套深浅配色、六种内容页版式，以及 HTML、React 和 Vue 3 页面。要看组件在不同屏宽下的效果，可以运行 Studio。要在新项目里使用同一套组件，可以从独立起步项目开始。
+Luminous Verse 提供八套深浅配色、十一种视觉预设，以及 HTML、React 和 Vue 3 页面。要看组件在不同屏宽下的效果，可以运行 Studio。要在新项目里使用同一套组件，可以从独立起步项目开始。
 
 ## 运行 Studio
 

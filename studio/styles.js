@@ -1,6 +1,9 @@
 function createStyleLab(theme) {
   const id = name => document.getElementById(name);
   const styles = PrismTheme.visualStyles;
+  const { presets } = PrismTheme;
+  const names = Object.fromEntries(Object.entries(presets).map(([id, item]) => [item.style, id]));
+  const apply = id('apply-preset');
   const choices = id('style-choices');
   const other = id('compare-choice');
   const compare = id('compare-styles');
@@ -12,10 +15,10 @@ function createStyleLab(theme) {
 
   function read(url) {
     let params = url.searchParams;
-    if (location.protocol === 'file:' && !['style', 'compare', 'grayscale'].some(key => params.has(key))) {
+    if (location.protocol === 'file:' && !['preset', 'style', 'compare', 'grayscale'].some(key => params.has(key))) {
       try { params = new URLSearchParams(sessionStorage.getItem(fileKey) || ''); } catch { /* Direct files can disable storage. */ }
     }
-    active = PrismTheme.resolveStyle(params.get('style'));
+    active = params.has('style') ? PrismTheme.resolveStyle(params.get('style')) : presets[theme.current.preset].style;
     const requested = params.get('compare');
     paired = Boolean(requested && Object.hasOwn(styles, requested) && requested !== active);
     alternate = paired ? requested : active === 'swiss' ? 'romanticism' : 'swiss';
@@ -41,14 +44,23 @@ function createStyleLab(theme) {
     button.className = 'style-choice';
     button.dataset.choice = key;
     const name = document.createElement('strong');
-    name.textContent = style.name;
+    name.textContent = names[key];
+    button.title = style.name;
     const translation = document.createElement('span');
     translation.lang = 'zh-Hans';
     translation.textContent = style.zh;
     button.append(name, translation);
     choices.append(button);
-    other.add(new Option(style.name + ' · ' + style.zh, key));
+    other.add(new Option(names[key] + ' · ' + style.name + ' · ' + style.zh, key));
   }
+  function applyPreset(key) {
+    const next = presets[key].style;
+    if (next === alternate) alternate = active;
+    active = next;
+    theme.set({ preset: key });
+    save();
+  }
+  apply.addEventListener('click', () => applyPreset(names[active]));
   choices.addEventListener('click', event => {
     const button = event.target.closest('button[data-choice]');
     if (!button) return;
@@ -63,7 +75,7 @@ function createStyleLab(theme) {
 
   function showEdition(frame, name) {
     const style = styles[name];
-    frame.querySelector('h3').textContent = style.name;
+    frame.querySelector('h3').textContent = names[name] + ' · ' + style.name;
     frame.querySelector('p').textContent = style.description;
     const link = frame.querySelector('.open-edition');
     const url = PrismTheme.appearanceURL(new URL('../examples/open-day/index.html', location.href), theme.current);
@@ -85,6 +97,7 @@ function createStyleLab(theme) {
   }
   function reflect() {
     if (!opened) return;
+    apply.textContent = 'Use ' + names[active] + ' preset';
     for (const button of choices.children) button.setAttribute('aria-pressed', button.dataset.choice === active);
     for (const option of other.options) option.disabled = option.value === active;
     other.value = alternate;
@@ -98,7 +111,8 @@ function createStyleLab(theme) {
   }
   window.addEventListener('popstate', () => { read(new URL(location.href)); reflect(); });
   return {
+    applyPreset,
     open() { opened = true; reflect(); },
-    updateAppearance() { if (opened && !id('styles').hidden) save(); }
+    updateAppearance() { if (opened && !id('styles').hidden) reflect(); }
   };
 }

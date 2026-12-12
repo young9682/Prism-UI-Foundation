@@ -1,4 +1,4 @@
-import { access, mkdir, open, readFile, unlink } from 'node:fs/promises';
+import { access, mkdir, open, readFile, readdir, unlink } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
@@ -13,6 +13,11 @@ const target = resolve(args[0]), framework = args[2] || 'html';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const files = new Map();
 const copy = async (from, to) => files.set(to, await readFile(join(root, from)));
+const assets = framework === 'html' ? 'prism/' : 'packages/foundation/';
+for (const file of ['specimen.svg', 'crest.svg', 'seal.svg', 'vine.svg', 'rake.svg',
+  ...(await readdir(join(root,'packages/foundation/fonts'))).filter(f => /\.(woff2|txt)$/.test(f)).map(f => 'fonts/' + f)]) {
+  await copy('packages/foundation/' + file, assets + file);
+}
 const json = value => JSON.stringify(value, null, 2) + '\n';
 const manifest = async path => JSON.parse(await readFile(join(root, path, 'package.json'), 'utf8'));
 const base = await manifest('.');
@@ -23,7 +28,7 @@ files.set('.agents/skills/prism-frontend/SKILL.md', skill.replace('{{version}}',
   .replace('{{verify}}', framework === 'html' ? '直接打开 `index.html` 验证主题和交互。' : '运行 `pnpm check` 验证类型，运行 `pnpm build` 验证生产构建。'));
 if (framework === 'html') {
   await copy('tools/starters/html/index.html', 'index.html');
-  for (const name of ['tokens.css', 'components.css', 'theme.browser.js']) await copy('packages/foundation/' + name, 'prism/' + name);
+  for (const name of ['tokens.css', 'components.css', 'presets.css', 'iris.svg', 'dusk.svg', 'frond.svg', 'theme.browser.js']) await copy('packages/foundation/' + name, 'prism/' + name);
 } else {
   const require = createRequire(import.meta.url);
   execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), '-p', join(root, 'packages', framework)], { stdio: 'inherit' });
@@ -40,7 +45,7 @@ if (framework === 'html') {
   files.set('.gitignore', 'node_modules/\ndist/\n');
   files.set('pnpm-workspace.yaml', 'packages:\n  - packages/*\nallowBuilds:\n  esbuild: true\n');
   await copy('packages/foundation/package.json', 'packages/foundation/package.json');
-  for (const file of ['tokens.css', 'components.css', 'editorial.css', 'tokens.json', 'theme.mjs', 'theme.d.mts']) await copy('packages/foundation/' + file, 'packages/foundation/' + file);
+  for (const file of ['tokens.css', 'components.css', 'presets.css', 'editorial.css', 'iris.svg', 'dusk.svg', 'frond.svg', 'tokens.json', 'theme.mjs', 'theme.d.mts']) await copy('packages/foundation/' + file, 'packages/foundation/' + file);
   const { devDependencies: _developmentOnly, ...runtime } = adapter;
   files.set('packages/' + framework + '/package.json', json(runtime));
   for (const file of ['dist/index.js', 'dist/index.d.ts']) await copy('packages/' + framework + '/' + file, 'packages/' + framework + '/' + file);

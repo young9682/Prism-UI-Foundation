@@ -9,7 +9,7 @@ metadata:
 
 项目来自 Luminous Verse {{version}}。沿用[当前页面入口]({{entry}})的框架和事件处理方式，先读[主题变量]({{foundation}}/tokens.css)与[公共组件样式]({{foundation}}/components.css)。
 
-- 配色用 `data-palette`，深浅用 `data-theme`，二者设在同一元素。四套配色为 `graphite`、`cloud`、`sage` 和 `midnight`。在切换外观时保留筛选、输入和所选记录。
+- 配色用 `data-palette`，深浅用 `data-theme`，二者设在同一元素。配色有 `graphite`、`cloud`、`sage`、`midnight`、`kiln`、`signal`、`twilight` 和 `malachite`。原始深浅模板共用 `standard` 预设。在切换外观时保留筛选、输入和所选记录。
 - 迁移现有页面时，记录一次可重复的操作，先调整颜色和布局，再移入组件，最后沿原路径验证表单和导航。管理页优先保证表格、表单和主要操作在窄屏可到达。
 - 在 320、768 和 1440 像素宽度检查横向溢出、控件名称与焦点。用键盘操作实际表单并验证状态反馈。需要批量检查页面时，可在 Luminous Verse 源仓库运行 `pnpm audit:page` 并传入各页面地址。
 - {{verify}}

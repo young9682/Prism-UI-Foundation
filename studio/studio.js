@@ -2,13 +2,17 @@
   const id = key => document.getElementById(key);
   const root = document.documentElement;
   const glyph = name => `<svg class="pr-icon" aria-hidden="true"><use href="#s-${name}"></use></svg>`;
-  const descriptions = { graphite: 'Navy & periwinkle', cloud: 'Silver & slate blue', sage: 'Warm ivory & sage', midnight: 'Charcoal & jade' };
+  const descriptions = { graphite: 'Navy & periwinkle', cloud: 'Silver & slate blue', sage: 'Warm ivory & sage', midnight: 'Charcoal & jade',
+    kiln: 'Linen & terracotta', signal: 'Ink & primaries', twilight: 'Lilac & cyan', malachite: 'Deep teal & apricot' };
   const core = ['bg', 'surface', 'text', 'accent', 'success', 'danger'];
   const all = Object.values(studioTokenGroups).flat();
   const style = () => getComputedStyle(root);
   const value = (styles, key) => styles.getPropertyValue('--pr-' + key).trim();
   const preview = createDashboardPreview();
   const styleLab = createStyleLab(studioTheme);
+  const preset = id('preset');
+  PrismTheme.fillPresetOptions(preset);
+  preset.addEventListener('change', () => styleLab.applyPreset(preset.value));
   const choices = id('palettes');
   choices.innerHTML = Object.entries(PrismTheme.palettes).map(([key, label]) =>
     `<button type="button" class="palette-choice" data-family="${key}" aria-label="${label}">
@@ -154,6 +158,7 @@
 
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   function switchView(name, push = false) {
+    id('workspace').classList.toggle('gallery', name === 'templates');
     for (const tab of tabs) {
       const key = tab.getAttribute('aria-controls'), active = key === name;
       tab.setAttribute('aria-selected', active);
@@ -181,6 +186,8 @@
   window.addEventListener('hashchange', restoreView);
   function reflect() {
     const { palette, mode } = studioTheme.current;
+    preset.value = studioTheme.current.preset;
+    id('collection-link').href = './collection.html?view=gallery&preset=' + preset.value;
     choices.querySelectorAll('[data-family]').forEach(choice => {
       choice.setAttribute('aria-pressed', choice.dataset.family === palette);
       choice.querySelector('.palette-art').dataset.theme = mode;
@@ -194,6 +201,17 @@
   root.addEventListener('prism:appearance', reflect);
   const templateLinks = [...document.querySelectorAll('a[data-template]')].map(link => [link, new URL(link.href)]);
   function reflectTemplateLinks() {
+    const { palette, mode } = studioTheme.current;
+    const key = studioTheme.current.preset;
+    const pairing = PrismTheme.presets[key];
+    const entry = './collection.html?preset=' + key + '&mode=' + mode + '&size=desktop';
+    id('preview-edition').href = entry;
+    id('compare-edition').href = entry + '&page=dashboard&focus=1&compare=' + (key === 'standard' ? 'spectrum' : 'standard');
+    const sheet = key === 'standard' ? palette : 'preset-' + key;
+    id('templates').style.setProperty('--previews', 'url("./previews/' + sheet + '-' + mode + '.png")');
+    const note = id('thumbnail-note');
+    note.hidden = key === 'standard' || palette === pairing.palette;
+    note.textContent = 'Previews use ' + PrismTheme.palettes[pairing.palette] + '. Open a template to see your ' + PrismTheme.palettes[palette] + ' override.';
     for (const [link, url] of templateLinks) link.href = PrismTheme.appearanceURL(url, studioTheme.current).href;
   }
   if (location.protocol === 'file:') id('guide-link').href = '../docs/integration.md';

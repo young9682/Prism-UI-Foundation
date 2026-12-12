@@ -1,13 +1,13 @@
 import { defineComponent, h, type PropType } from 'vue';
-import { percent, resolveAppearance, type Mode, type Palette, type Tone } from '@prism-ui/foundation/theme';
+import { percent, resolveAppearance, type Preset, type Mode, type Palette, type Tone } from '@prism-ui/foundation/theme';
 
 export const ThemeScope = defineComponent({
   name: 'PrismThemeScope',
-  props: { palette: String as PropType<Palette>, mode: String as PropType<Mode> },
+  props: { preset: String as PropType<Preset>, palette: String as PropType<Palette>, mode: String as PropType<Mode> },
   setup(props, { slots }) {
     return () => {
-      const { palette, mode } = resolveAppearance(props);
-      return h('div', { class: 'pr-app', 'data-palette': palette, 'data-theme': mode }, slots.default?.());
+      const { preset, palette, mode } = resolveAppearance(props);
+      return h('div', { class: 'pr-app', 'data-preset': preset, 'data-palette': palette, 'data-theme': mode }, slots.default?.());
     };
   }
 });

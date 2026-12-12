@@ -1,12 +1,20 @@
 # Luminous Verse
 
-**一套设计系统，四套深浅配色，六种版式。**
+**十一套视觉预设，八套深浅配色，六个业务模板。**
 
 Luminous Verse 为 **HTML、React 19 和 Vue 3** 提供可交互的设计工作台和业务模板。用同一份内容比较排版，用同一组数据检查图表和表格，再从选好的模板开始搭建自己的页面。
 
-[快速开始](#快速开始) · [六种版式](#同一场开放日六种版式) · [业务模板](#六个业务模板) · [组件接入](docs/integration.md) · [迁移与检查](docs/migration.md)
+[快速开始](#快速开始) · [六种版式](#同一场开放日六种版式示例) · [业务模板](#六个业务模板) · [组件接入](docs/integration.md) · [迁移与检查](docs/migration.md)
 
 ![CloudOps 深色监控仪表盘与浅色实验室开放日邀请页并排展示](output/playwright/readme-preview.png)
+
+## 风格图册
+
+原始 CloudOps 深浅布局归入 `standard`。从 Studio 顶部的 **Style gallery** 进入图册，按风格浏览推荐页，或者固定同一页面并排试用两种预设。React 和 Vue 模板需先构建。
+
+[本地风格图册](http://127.0.0.1:4173/studio/collection.html) · [对照两套仪表盘](http://127.0.0.1:4173/studio/collection.html?preset=standard&compare=spectrum&page=dashboard) · [全部预设与配色](docs/studio.md)
+
+![Luminous Verse 十一套视觉预设的应用实机图](output/playwright/presets.png)
 
 ## 快速开始
 
@@ -25,7 +33,7 @@ pnpm dev
 
 已有旧版仓库的本地副本？在仓库根目录运行 `git remote set-url origin https://github.com/young9682/luminous-verse.git` 即可更新远端地址。已有的 `@prism-ui/*` 导入路径保持不变。
 
-## 同一场开放日，六种版式
+## 同一场开放日，六种版式示例
 
 先看下图里的日期 **20**。瑞士国际主义把它放在单独的一列，向下就是时间和报名入口。浪漫主义让标题落在照片的暗部，日期跟在邀请文字之后。古典主义把标题、椭圆照片和日期放在同一条中轴线上。
 
@@ -43,8 +51,12 @@ pnpm dev
 | Cloud Light | 银灰、石板蓝 | `cloud` |
 | Sage Studio | 暖象牙白、鼠尾草绿 | `sage` |
 | Midnight Terminal | 炭黑、翡翠绿 | `midnight` |
+| Kiln | 亚麻、陶土 | `kiln` |
+| Signal | 米白、三原色 | `signal` |
+| After Dark | 暗紫、冰青、玫红 | `twilight` |
+| Malachite | 孔雀绿、杏金 | `malachite` |
 
-四套配色都支持 **Light / Dark**。每种外观共用 38 个语义变量。在 **Foundations** 搜索 `chart-`，点击色块就能复制图表变量。切到 **Components**，可以用同一组颜色检查表单、用量条和事件优先级。
+八套配色都支持 **Light / Dark**。每种外观共用 38 个语义变量。在 **Foundations** 搜索 `chart-`，点击色块就能复制图表变量。切到 **Components**，可以用同一组颜色检查表单、用量条和事件优先级。
 
 | [CloudOps · 深色](output/playwright/graphite-dark.png) | [CloudOps · 浅色](output/playwright/graphite-light.png) |
 | --- | --- |

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { palettes, resolveAppearance, defaults } from '../packages/foundation/theme.mjs';
+import { palettes, presets, visualStyles, resolveAppearance, defaults } from '../packages/foundation/theme.mjs';
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 const { scale, groups, themes } = JSON.parse(await read('packages/foundation/tokens.json'));
@@ -8,8 +8,16 @@ const semantic = Object.values(groups).flat().sort();
 assert.equal(new Set(semantic).size, semantic.length, 'Each semantic token belongs to one Studio group.');
 assert.deepEqual(Object.keys(themes).sort(), Object.keys(palettes).sort());
 assert.deepEqual(resolveAppearance({ palette: '__proto__', mode: 'unknown' }), defaults);
+assert.deepEqual(Object.values(presets).map(p => p.style).sort(), Object.keys(visualStyles).sort());
+assert.deepEqual(resolveAppearance({ preset: '__proto__' }), defaults);
+for (const [preset, { palette, mode }] of Object.entries(presets)) {
+  const current = resolveAppearance({ preset });
+  assert.deepEqual(current, { preset, palette, mode });
+  assert.deepEqual(resolveAppearance({ mode: 'light' }, current), { preset, palette, mode: 'light' });
+  assert.deepEqual(resolveAppearance({ preset: 'standard' }, current), defaults);
+}
 const available = new Set([...Object.keys(scale), ...semantic].map(key => '--pr-' + key));
-for (const path of ['packages/foundation/components.css', 'demo/layout.css', 'demo/chart.js', 'demo/app.js', 'studio/studio.css', 'studio/studio.js', 'studio/index.html']) {
+for (const path of ['packages/foundation/components.css', 'packages/foundation/presets.css', 'packages/foundation/editorial.css', 'demo/layout.css', 'demo/compositions.css', 'examples/frameworks/compositions.css', 'demo/chart.js', 'demo/app.js', 'studio/studio.css', 'studio/studio.js', 'studio/index.html']) {
   const source = await read(path);
   for (const [, token] of source.matchAll(/var\((--pr-[\w-]+)\s*[,)]/g)) {
     assert(available.has(token), path + ' uses undefined token ' + token);

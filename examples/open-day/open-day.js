@@ -84,6 +84,10 @@
 
     reflectBooking = () => {
       const session = sessions.find(s => s.time === selectedSession);
+      for (const row of this.querySelectorAll('.pr-programme li')) {
+        if (row.querySelector('time').dateTime === selectedSession) row.setAttribute('aria-current', 'true');
+        else row.removeAttribute('aria-current');
+      }
       this.querySelector('.pr-book').textContent = session ? 'Change session' : 'Book a visit';
       this.querySelector('.pr-book-status').textContent = session ? 'Selected · ' + session.time + ' ' + session.name : '';
     };

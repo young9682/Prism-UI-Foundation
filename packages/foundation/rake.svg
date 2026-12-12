@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" preserveAspectRatio="xMaxYMax slice">
+<metadata>young86</metadata>
+<defs>
+  <path id="rake" d="M-120 600Q150 440 390 600C760 838 740 260 1120 310Q1340 320 1490 100"/>
+  <g id="ridges"><use href="#rake"/><use href="#rake" y="14"/><use href="#rake" y="29"/><use href="#rake" y="45"/></g>
+  <filter id="drift" x="-20%" y="-30%" width="140%" height="160%">
+    <feTurbulence baseFrequency=".008" numOctaves="2" result="dust"/>
+    <feDisplacementMap in="SourceGraphic" in2="dust" scale="13"/>
+  </filter>
+</defs>
+<g fill="none" stroke="#ab7a54" stroke-width="1.5" opacity=".095" filter="url(#drift)">
+  <use href="#ridges"/><use href="#ridges" x="-18" y="63"/><use href="#ridges" x="-34" y="127"/>
+  <use href="#ridges" x="-51" y="192"/><use href="#ridges" x="-68" y="257"/>
+</g></svg>

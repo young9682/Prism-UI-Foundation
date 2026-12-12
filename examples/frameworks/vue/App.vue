@@ -16,7 +16,8 @@ onUnmounted(onAppearance(() => { appearance.value = theme.current }))
 watch(key, value => { document.title = (value ? titles[value] : 'Page not found') + ' · CloudOps' }, { immediate: true })
 </script>
 <template>
-  <ThemeScope v-bind="appearance"><component v-if="key" :is="pages[key]" />
+  <ThemeScope v-bind="appearance"><Workspace v-if="key === 'workspace'" :preset="appearance.preset" />
+    <component v-else-if="key" :is="pages[key]" />
     <template v-else><h1>Page not found</h1><a href="#workspace">Back to workspace</a></template>
   </ThemeScope>
 </template>

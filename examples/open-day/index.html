@@ -15,6 +15,7 @@
   <script defer src="./open-day.js"></script>
   <style>
     main { max-width: 78rem; margin: 0 auto; }
+    [data-embedded="collection"] footer { display: none; }
     .return { display: block; width: fit-content; margin: 1.25rem auto; padding: .5rem; color: var(--pr-accent); }
   </style>
 </head>
@@ -24,9 +25,10 @@
   <script>
     const edition = document.querySelector('pr-open-day');
     const params = new URLSearchParams(location.search);
-    edition.dataset.style = PrismTheme.resolveStyle(params.get('style'));
+    edition.dataset.style = params.has('style') ? PrismTheme.resolveStyle(params.get('style')) : PrismTheme.presets[pageTheme.current.preset].style;
     edition.toggleAttribute('data-grayscale', params.get('grayscale') === '1');
     function updateStudioLink() {
+      if (!params.has('style')) edition.dataset.style = PrismTheme.presets[pageTheme.current.preset].style;
       const back = PrismTheme.appearanceURL(new URL('../../studio/index.html#styles', location.href), pageTheme.current);
       const primary = PrismTheme.resolveStyle(params.get('primary'), edition.dataset.style);
       back.searchParams.set('style', primary);

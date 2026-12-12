@@ -9,12 +9,36 @@ function createDashboardPreview() {
   const file = location.protocol === 'file:';
   let device = 'fit';
   let mounted = false;
-  const requested = new URLSearchParams(location.search).get('layout');
-  if ([...composition.options].some(option => option.value === requested)) composition.value = requested;
+
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    const layout = history.state?.layout ?? params.get('layout');
+    const width = history.state?.width ?? params.get('width');
+    composition.value = [...composition.options].some(option => option.value === layout) ? layout : 'balanced';
+    device = Object.hasOwn(deviceHeights, width) ? width : 'fit';
+    devices.forEach(item => item.setAttribute('aria-pressed', item.dataset.width === device));
+    configure();
+    sizeFrame();
+  }
+  function save() {
+    const url = new URL(location.href);
+    url.searchParams.set('layout', composition.value);
+    url.searchParams.set('width', device);
+    try {
+      history.replaceState(history.state, '', url);
+    } catch {
+      // Some browsers only allow changes to the fragment of a local file.
+      history.replaceState({ ...history.state, layout: composition.value, width: device }, '');
+    }
+  }
 
   function dashboardURL() {
     const url = PrismTheme.appearanceURL(new URL('../index.html', location.href), studioTheme.current);
     if (composition.value !== 'balanced') url.searchParams.set('layout', composition.value);
+    if (device !== 'fit' || composition.value !== 'balanced') {
+      url.searchParams.set('from', 'layouts');
+      url.searchParams.set('width', device);
+    }
     return url;
   }
   function send(type, data = {}) {
@@ -49,9 +73,14 @@ function createDashboardPreview() {
   devices.forEach(button => button.addEventListener('click', () => {
     device = button.dataset.width;
     devices.forEach(item => item.setAttribute('aria-pressed', item === button));
+    save();
+    configure();
     sizeFrame();
   }));
-  composition.addEventListener('change', configure);
+  composition.addEventListener('change', () => {
+    save();
+    configure();
+  });
   document.getElementById('inspect-capacity').addEventListener('click', () => send('prism:inspect-capacity'));
   window.addEventListener('message', event => {
     const localOrigin = file ? ['null', 'file://'].includes(event.origin) : event.origin === location.origin;
@@ -67,6 +96,7 @@ function createDashboardPreview() {
     }
   });
   new ResizeObserver(sizeFrame).observe(stage);
-  configure();
+  window.addEventListener('popstate', restore);
+  restore();
   return { open, configure };
 }

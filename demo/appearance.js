@@ -4,15 +4,24 @@
   function setLayout(value) { root.dataset.layout = layouts.includes(value) ? value : 'balanced'; }
   setLayout(new URLSearchParams(location.search).get('layout'));
 
+  const preset = document.getElementById('preset');
+  PrismTheme.fillPresetOptions(preset);
+  preset.addEventListener('change', () => dashboardTheme.set({ preset: preset.value }));
   const link = document.getElementById('studio-link');
   function reflect() {
     const state = dashboardTheme.current;
+    preset.value = state.preset;
     const studio = PrismTheme.appearanceURL(new URL('./studio/index.html', location.href), state);
     if (root.dataset.layout !== 'balanced') {
       studio.searchParams.set('layout', root.dataset.layout);
       studio.hash = 'layouts';
     }
-    if (new URLSearchParams(location.search).get('from') === 'templates') studio.hash = 'templates';
+    const params = new URLSearchParams(location.search);
+    if (params.get('from') === 'templates') studio.hash = 'templates';
+    if (params.get('from') === 'layouts') {
+      studio.hash = 'layouts';
+      studio.searchParams.set('width', params.get('width') || 'fit');
+    }
     link.href = studio;
     document.querySelectorAll('[data-mode]').forEach(button => button.setAttribute('aria-pressed', button.dataset.mode === state.mode));
   }
@@ -37,7 +46,7 @@
     const trustedOrigin = localFile ? ['null', 'file://'].includes(event.origin) : event.origin === location.origin;
     if (event.source !== parent || !trustedOrigin || !event.data) return;
     if (event.data.type === 'prism:configure') {
-      dashboardTheme.set({ palette: event.data.palette, mode: event.data.mode });
+      dashboardTheme.set({ preset: event.data.preset, palette: event.data.palette, mode: event.data.mode });
       setLayout(event.data.layout);
       requestAnimationFrame(measure);
     } else if (event.data.type === 'prism:inspect-capacity') {

@@ -6,6 +6,7 @@
   "exports": {
     "./tokens.css": "./tokens.css",
     "./components.css": "./components.css",
+    "./presets.css": "./presets.css",
     "./editorial.css": "./editorial.css",
     "./tokens.json": "./tokens.json",
     "./theme": {

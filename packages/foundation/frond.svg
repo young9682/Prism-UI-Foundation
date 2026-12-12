@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <metadata>young86</metadata>
+  <defs>
+    <g id="leaf">
+      <path fill="#729058" d="M0 0Q13-27 60-16Q39 9 0 0"/>
+      <path fill="none" stroke="#455738" stroke-width=".85" d="M0 0Q31-11 58-16M10-3l16-11M21-6l14-9M32-9l11-6M12-3l13 3m-2-6 12 3m-2-6 10 2"/>
+    </g>
+    <g id="stem">
+      <path d="M6 194Q75 80 225 28" stroke="#455738" stroke-width="2" fill="none"/>
+      <use href="#leaf" transform="translate(38 150) rotate(-64) scale(1.6 1.3)"/>
+      <use href="#leaf" transform="translate(38 150) rotate(19) scale(1.95 1.3)"/>
+      <use href="#leaf" transform="translate(73 117) rotate(-55) scale(1.52 1.2)"/>
+      <use href="#leaf" transform="translate(73 117) rotate(24) scale(1.8 1.3)"/>
+      <use href="#leaf" transform="translate(108 91) rotate(-45) scale(1.42 1.1)"/>
+      <use href="#leaf" transform="translate(108 91) rotate(25) scale(1.6 1.2)"/>
+      <use href="#leaf" transform="translate(145 68) rotate(-35) scale(1.23 1)"/>
+      <use href="#leaf" transform="translate(145 68) rotate(33) scale(1.42 1)"/>
+      <use href="#leaf" transform="translate(184 47) rotate(-28) scale(1 .85)"/>
+      <use href="#leaf" transform="translate(184 47) rotate(35) scale(1.25 .9)"/>
+      <use href="#leaf" transform="translate(211 34) rotate(-1) scale(1.35 .95)"/>
+    </g>
+  </defs>
+  <use href="#stem"/>
+  <use href="#stem" transform="translate(110 51) rotate(14 128 93) scale(.75)" opacity=".57"/>
+</svg>

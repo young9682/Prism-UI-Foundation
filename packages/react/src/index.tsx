@@ -1,9 +1,9 @@
 import type { ComponentPropsWithRef } from 'react';
-import { percent, resolveAppearance, type Mode, type Palette, type Tone } from '@prism-ui/foundation/theme';
+import { percent, resolveAppearance, type Preset, type Mode, type Palette, type Tone } from '@prism-ui/foundation/theme';
 
-export function ThemeScope({ palette, mode, className, ...props }: ComponentPropsWithRef<'div'> & { palette?: Palette; mode?: Mode }) {
-  const appearance = resolveAppearance({ palette, mode });
-  return <div {...props} data-palette={appearance.palette} data-theme={appearance.mode} className={['pr-app', className].filter(Boolean).join(' ')} />;
+export function ThemeScope({ preset, palette, mode, className, ...props }: ComponentPropsWithRef<'div'> & { preset?: Preset; palette?: Palette; mode?: Mode }) {
+  const appearance = resolveAppearance({ preset, palette, mode });
+  return <div {...props} data-preset={appearance.preset} data-palette={appearance.palette} data-theme={appearance.mode} className={['pr-app', className].filter(Boolean).join(' ')} />;
 }
 
 export function Button({ primary, type = 'button', className, ...props }: ComponentPropsWithRef<'button'> & { primary?: boolean }) {

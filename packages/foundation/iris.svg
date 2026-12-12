@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 64">
+  <metadata>young86</metadata>
+  <g stroke="#c29a55" stroke-width="1.6" fill="none">
+    <path d="M3 56C57 60 45 13 73 28S48 58 46 45C44 34 60 34 56 42M13 56Q69 67 86 24"/>
+    <path fill="#41836c" d="M4 56C53 51 14 24 58 10C29 6 19 51 4 56ZM56 51C81 48 80 27 111 40C90 37 88 59 56 51Z"/>
+    <path fill="#ee9777" d="M84 27Q60 28 62 9Q77 6 83 22Q78 8 91 2Q102 10 90 22Q103 9 115 17Q103 32 84 27Z"/>
+    <path fill="#ffda94" d="M84 27L72 15L87 24L91 10L90 25L106 20Z"/>
+  </g>
+</svg>

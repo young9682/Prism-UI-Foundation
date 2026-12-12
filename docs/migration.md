@@ -21,7 +21,7 @@ pnpm check:styles
 pnpm check:templates
 ```
 
-三个 `check:` 浏览器命令默认打开本地文件。`check:studio` 验证主题、组件状态和仪表盘布局，`check:styles` 验证六种风格与八种外观的 48 种组合，`check:templates` 验证框架页面导航、表单和状态保留。使用已有的 Chrome 时可以把环境变量 `PRISM_BROWSER_CHANNEL` 设为 `chrome`。
+三个 `check:` 浏览器命令默认打开本地文件。`check:studio` 验证主题、组件状态和仪表盘布局，`check:styles` 验证十一种版式与十六种外观的 176 种组合，`check:templates` 验证框架页面导航、表单和状态保留。使用已有的 Chrome 时可以把环境变量 `PRISM_BROWSER_CHANNEL` 设为 `chrome`。
 
 要验证 HTTP 入口，在一个终端运行 `pnpm dev`，在另一个终端执行以下命令。
 

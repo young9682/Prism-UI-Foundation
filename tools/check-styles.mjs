@@ -5,7 +5,7 @@ import { palettes, visualStyles, resolveStyle } from '../packages/foundation/the
 const entry = process.argv[2] ? new URL('studio/index.html', process.argv[2]) : new URL('../studio/index.html', import.meta.url);
 entry.hash = 'styles';
 const styles = Object.keys(visualStyles);
-assert.equal(styles.length, 6);
+assert.equal(styles.length, 11);
 assert.equal(resolveStyle('__proto__'), 'swiss');
 const browser = await chromium.launch({ channel: process.env.PRISM_BROWSER_CHANNEL || undefined });
 try {
@@ -48,7 +48,7 @@ try {
       }
     }
   }
-  assert.equal(signatures.size, 6, 'Composition must remain distinct independently of color');
+  assert.equal(signatures.size, styles.length, 'Composition must remain distinct independently of color');
   await pick('swiss');
   await button('Compare').click();
   await page.getByLabel('Compare with').selectOption('romanticism');
@@ -119,6 +119,16 @@ try {
       }
     }
   }
+  await first.locator('.pr-book').click();
+  await page.getByRole('dialog').getByLabel('Session').selectOption('11:00');
+  await button('Save my place').click();
+  await pick('optical');
+  await button('Use spectrum preset').click();
+  assert.equal(await page.locator('#preset').inputValue(), 'spectrum');
+  assert.equal(await page.locator('html').getAttribute('data-palette'), 'twilight');
+  assert.equal(await first.locator('li[aria-current]').textContent(), '11:00Light in motion');
+  await page.locator('#preset').selectOption('standard');
+  assert.equal(await firstEdition.getAttribute('data-style'), 'standard');
   const invalid = new URL(entry);
   invalid.search = '?style=constructor&compare=swiss&grayscale=no';
   await page.goto(invalid.href);
@@ -127,7 +137,7 @@ try {
   assert.equal(await firstEdition.getAttribute('data-grayscale'), null);
   assert.deepEqual(external, []);
   assert.deepEqual(errors, []);
-  console.log(`Styles passed over ${entry.protocol} for 48 style/appearance combinations, five widths, comparison, grayscale, navigation and keyboard booking.`);
+  console.log(`Styles passed over ${entry.protocol} for ${styles.length * Object.keys(palettes).length * 2} style/appearance combinations, five widths, comparison, grayscale, navigation and keyboard booking.`);
 } finally {
   await browser.close();
 }

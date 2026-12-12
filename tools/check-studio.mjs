@@ -73,6 +73,12 @@ try {
       assert.equal(await frame.locator('#row-range').textContent(), '5–5 of 5 incidents');
     }
   }
+  for (const key of ['spectrum', 'slate', 'standard']) {
+    await page.locator('#preset').selectOption(key);
+    await frame.locator('html[data-preset="' + key + '"]').waitFor({ state: 'attached' });
+    assert.equal(await frame.locator('#row-range').textContent(), '5–5 of 5 incidents');
+  }
+  await button('Midnight Terminal').click();
   const composition = page.getByLabel('Composition');
   for (const [device, width, height] of [['Desktop', 1280, 800], ['Tablet', 820, 1180], ['Phone', 390, 844]]) {
     await button(device).click();
@@ -112,9 +118,54 @@ try {
   assert.equal(await button('Midnight Terminal').getAttribute('aria-pressed'), 'true');
   assert.equal(await tab('Layouts').getAttribute('aria-selected'), 'true');
   assert.equal(await composition.inputValue(), 'chart-first');
+  assert.equal(await button('Phone').getAttribute('aria-pressed'), 'true');
+  await composition.selectOption('wide-table');
+  await page.reload();
+  assert.equal(await composition.inputValue(), 'wide-table');
+  assert.equal(await button('Phone').getAttribute('aria-pressed'), 'true');
+  await frame.locator('html[data-layout="wide-table"]').waitFor({ state: 'attached' });
+  assert.equal(await frame.locator('html').evaluate(() => innerWidth), 390);
+
+  const styles = new URL('?palette=graphite&mode=dark&style=modernism#styles', entry);
+  await page.goto(styles.href);
+  await tab('Templates').click();
+  await button('Sage Studio').click();
+  await button('Light').click();
+  await page.goBack();
+  await tab('Styles').waitFor();
+  assert.equal(await page.locator('html').getAttribute('data-palette'), 'graphite');
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+  assert.equal(await page.locator('#style-primary pr-open-day').getAttribute('data-style'), 'modernism');
+  await page.goForward();
+  assert.equal(await page.locator('html').getAttribute('data-palette'), 'sage');
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+
+  await page.goto(new URL('../index.html', entry).href);
+  const plot = page.locator('#plot');
+  await plot.focus();
+  await page.keyboard.press('Home');
+  const start = await page.locator('#chart-time').textContent();
+  await page.keyboard.press('End');
+  assert.match(start, /00:00 UTC/);
+  assert.notEqual(await page.locator('#chart-time').textContent(), start);
+  assert(await page.locator('#chart-tip').isHidden());
+  assert.equal(await page.locator('.legend b:not(:empty)').count(), 3);
+  assert(await page.locator('#period').evaluate(select => {
+    const css = getComputedStyle(select);
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = css.fontSize + ' ' + css.fontFamily;
+    const available = select.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+    return [...select.options].every(option => ctx.measureText(option.text).width <= available + 1);
+  }), 'Reporting period is truncated');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.locator('#chart-tip').waitFor();
+  assert.equal(await page.locator('#plot:focus').count(), 1);
+  assert.match(await page.locator('#chart-tip strong').textContent(), /00:00 UTC/);
+  await page.keyboard.press('Escape');
+  assert(await page.locator('#chart-tip').isHidden());
   assert.deepEqual(errors, []);
   assert.deepEqual(external, []);
-  console.log(`Studio browser checks passed over ${entry.protocol} for eight appearance variants, component state, live composition and navigation.`);
+  console.log(`Studio browser checks passed over ${entry.protocol} for ${Object.keys(palettes).length * 2} appearance variants, component state, live composition and navigation.`);
 } finally {
   await browser.close();
 }

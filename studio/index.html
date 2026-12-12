@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="young86">
-  <meta name="description" content="Explore Luminous Verse themes, compare six editorial styles, and test the CloudOps dashboard at different viewport sizes.">
+  <meta name="description" content="Explore Luminous Verse themes, compare eleven presets, and test the CloudOps dashboard at different viewport sizes.">
   <title>Design System Studio · Luminous Verse</title>
   <link rel="icon" href="./prism.svg" type="image/svg+xml">
   <script src="../packages/foundation/theme.browser.js"></script>
@@ -38,14 +38,18 @@
   </svg>
   <header class="masthead"><div class="wrap mast-inner">
     <a class="wordmark" href="./index.html" aria-label="Luminous Verse Studio"><svg aria-hidden="true"><use href="#s-prism"/></svg><strong>Luminous Verse</strong></a>
-    <a class="demo-link" id="dashboard-link" href="../index.html">CloudOps demo <svg class="pr-icon" aria-hidden="true"><use href="#s-arrow"/></svg></a>
+    <nav class="studio-links" aria-label="Preview"><a class="demo-link" id="collection-link" href="./collection.html?view=gallery">Style gallery ↗</a>
+    <a class="demo-link" id="dashboard-link" href="../index.html">CloudOps demo <svg class="pr-icon" aria-hidden="true"><use href="#s-arrow"/></svg></a></nav>
   </div></header>
   <main class="wrap workspace" id="workspace" tabindex="-1">
     <div class="studio-title">
       <div><h1>Design System Studio</h1><p>Explore Luminous Verse themes, interface components and editorial styles.</p></div>
-      <div class="pr-segment mode-switch" role="group" aria-label="Color mode">
-        <button type="button" data-mode="light"><svg class="pr-icon" aria-hidden="true"><use href="#s-sun"/></svg>Light</button>
-        <button type="button" data-mode="dark"><svg class="pr-icon" aria-hidden="true"><use href="#s-moon"/></svg>Dark</button>
+      <div class="theme-tools">
+        <label>Preset <select class="pr-field" id="preset"></select></label>
+        <div class="pr-segment mode-switch" role="group" aria-label="Color mode">
+          <button type="button" data-mode="light"><svg class="pr-icon" aria-hidden="true"><use href="#s-sun"/></svg>Light</button>
+          <button type="button" data-mode="dark"><svg class="pr-icon" aria-hidden="true"><use href="#s-moon"/></svg>Dark</button>
+        </div>
       </div>
     </div>
     <div id="palettes" class="palette-grid" role="group" aria-label="Theme family"></div>
@@ -115,8 +119,9 @@
 
     <section id="styles" role="tabpanel" aria-labelledby="tab-styles" hidden>
       <div class="styles-heading">
-        <h2>Visual styles</h2>
+        <h2>Editorial layout</h2>
         <div class="style-actions">
+          <button type="button" class="pr-control pr-primary" id="apply-preset"></button>
           <button class="pr-control" id="compare-styles" type="button" aria-pressed="false" aria-controls="style-secondary">Compare</button>
           <button class="pr-control" id="grayscale-styles" type="button" aria-pressed="false">Grayscale</button>
         </div>
@@ -138,6 +143,9 @@
     </section>
     <section id="templates" role="tabpanel" aria-labelledby="tab-templates" hidden>
       <div class="styles-heading"><h2>Application templates</h2><a class="open-edition" id="guide-link" href="../guide/index.html">Integration guide ↗</a></div>
+      <p id="thumbnail-note" hidden></p>
+      <div class="template-actions"><a id="preview-edition" class="open-edition" href="./collection.html">Explore this preset ↗</a>
+        <a id="compare-edition" class="open-edition" href="./collection.html">Compare presets ↗</a></div>
       <div class="template-list">
         <a data-template href="../index.html?from=templates"><span class="template-language">HTML</span><strong>Dashboard</strong><span>Inspect metrics, incidents and capacity across environments.</span></a>
         <a data-template href="../examples/frameworks/react/index.html#data"><span class="template-language">React</span><strong>Data management</strong><span>Search services, filter their status and page through the registry.</span></a>

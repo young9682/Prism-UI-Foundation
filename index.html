@@ -16,6 +16,8 @@
   <link rel="stylesheet" href="./packages/foundation/tokens.css">
   <link rel="stylesheet" href="./packages/foundation/components.css">
   <link rel="stylesheet" href="./demo/layout.css">
+  <link rel="stylesheet" href="./packages/foundation/presets.css">
+  <link rel="stylesheet" href="./demo/compositions.css">
   <script defer src="./demo/data.js"></script>
   <script defer src="./demo/chart.js"></script>
   <script defer src="./demo/app.js"></script>
@@ -65,6 +67,7 @@
         <a href="#infrastructure" aria-label="Infrastructure" title="Infrastructure"><svg class="pr-icon" aria-hidden="true"><use href="#i-server"/></svg><span>Infrastructure</span></a>
         <a href="#incidents" aria-label="Services" title="Services"><svg class="pr-icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Services</span></a>
       </nav>
+      <label class="preset-tool">Preset<select class="pr-field" id="preset"></select></label>
       <a class="sidebar-foot" id="studio-link" href="./studio/index.html" aria-label="Open Design System Studio" title="Open Design System Studio"><svg class="pr-icon" aria-hidden="true"><use href="#i-layers"/></svg><div>Design System Studio<small>Luminous Verse</small></div></a>
     </dialog>
 
@@ -105,17 +108,17 @@
             <div class="pr-panel-head">
               <h2 id="chart-title">Application performance</h2>
               <ul class="legend" aria-label="Chart series">
-                <li><i class="pr-dot requests"></i>Requests/min</li>
-                <li><i class="pr-dot latency"></i>Avg response</li>
-                <li><i class="pr-dot errors"></i>Error rate</li>
+                <li><i class="pr-dot requests"></i>Requests/min<b aria-hidden="true"></b></li>
+                <li><i class="pr-dot latency"></i>Avg response<b aria-hidden="true"></b></li>
+                <li><i class="pr-dot errors"></i>Error rate<b aria-hidden="true"></b></li>
               </ul>
             </div>
-            <div class="chart-units" aria-hidden="true"><span>Requests/min</span><span>ms / %</span></div>
+            <div class="chart-units" aria-hidden="true"><span>Requests/min</span><strong id="chart-time"></strong><span>ms / %</span></div>
             <div id="plot" class="plot" role="group" tabindex="0" aria-label="Application performance chart" aria-describedby="plot-help">
               <svg id="plot-svg" aria-hidden="true"></svg>
               <div id="chart-tip" class="chart-tip" aria-hidden="true" hidden></div>
             </div>
-            <p id="plot-help" class="pr-sr-only">Use the left and right arrow keys to inspect samples. Press Escape to hide the tooltip.</p>
+            <p id="plot-help" class="pr-sr-only">Use the left and right arrow keys to inspect samples. Click or press Enter to pin a reading. Press Escape to clear it.</p>
             <output id="chart-reading" class="pr-sr-only" aria-live="polite"></output>
           </section>
           <section id="infrastructure" class="pr-panel resource-panel" tabindex="-1" aria-labelledby="infra-title">

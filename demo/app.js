@@ -37,7 +37,7 @@
     ];
     byId('resources').innerHTML = resources.map(([name, tone, note], index) => {
       const value = model.resources[index];
-      return `<div class="resource"><div class="resource-label"><span>${name}</span><strong>${value}%</strong></div>
+        return `<div class="resource" style="--level:${value}%;--fill:var(--pr-fill-${tone})"><div class="resource-label"><span>${name}</span><strong>${value}%</strong></div>
         <div class="pr-meter" role="meter" aria-label="${name}" aria-valuenow="${value}" aria-valuemin="0" aria-valuemax="100" style="--meter-fill:var(--pr-fill-${tone})"><span style="width:${value}%"></span></div><small>${note}</small></div>`;
     }).join('');
     const percent = Math.round(100 * model.used / model.allocated);
@@ -99,7 +99,8 @@
   function syncRail() {
     if (mobile.matches && sidebar.open && !sidebar.matches(':modal')) sidebar.close();
     if (!mobile.matches && sidebar.matches(':modal')) sidebar.close();
-    if (!mobile.matches && !sidebar.open) sidebar.show();
+    // Desktop navigation is persistent. Calling show() would steal focus on resize.
+    if (!mobile.matches && !sidebar.open) sidebar.open = true;
     const expanded = mobile.matches || !shell.classList.contains('compact');
     const action = mobile.matches ? 'Close navigation' : expanded ? 'Collapse sidebar' : 'Expand sidebar';
     railButton.setAttribute('aria-expanded', expanded);
@@ -108,9 +109,18 @@
     byId('menu-open').setAttribute('aria-expanded', sidebar.matches(':modal'));
   }
   mobile.addEventListener('change', syncRail);
+  // Keep a manual collapse choice separate from the instrument preset's narrow rail.
+  const railChoices = new Map();
+  function applyRail() {
+    const key = document.documentElement.dataset.preset;
+    shell.classList.toggle('compact', railChoices.get(key) ?? (key === 'spectrum'));
+    syncRail();
+  }
+  document.documentElement.addEventListener('prism:appearance', applyRail);
+  applyRail();
   railButton.addEventListener('click', () => {
     if (mobile.matches) sidebar.close();
-    else shell.classList.toggle('compact');
+    else railChoices.set(document.documentElement.dataset.preset, shell.classList.toggle('compact'));
     syncRail();
   });
   byId('menu-open').addEventListener('click', () => { sidebar.showModal(); syncRail(); });
