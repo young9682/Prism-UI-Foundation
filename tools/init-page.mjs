@@ -43,7 +43,7 @@ if (framework === 'html') {
     scripts: { dev: 'vite', check: checker, build: checker + ' && vite build' }, dependencies, devDependencies }));
   const { compilerOptions } = JSON.parse(await readFile(join(root, 'tsconfig.adapters.json'), 'utf8'));
   files.set('tsconfig.json', json({ compilerOptions: { ...compilerOptions, declaration: false, noEmit: true }, include: ['src'] }));
-  files.set('.gitignore', 'node_modules/\ndist/\n');
+  files.set('.gitignore', 'node_modules/\n/dist/\n');
   files.set('pnpm-workspace.yaml', 'packages:\n  - packages/*\nallowBuilds:\n  esbuild: true\n');
   await copy('packages/foundation/package.json', 'packages/foundation/package.json');
   for (const file of ['tokens.css', 'components.css', 'presets.css', 'editorial.css', 'iris.svg', 'dusk.svg', 'frond.svg', 'tokens.json', 'theme.mjs', 'theme.d.mts']) await copy('packages/foundation/' + file, 'packages/foundation/' + file);
