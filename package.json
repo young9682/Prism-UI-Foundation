@@ -11,7 +11,7 @@
     "build:examples": "pnpm run build:adapters && node tools/build-examples.mjs",
     "docs:build": "vitepress build docs",
     "docs:dev": "vitepress dev docs --host 127.0.0.1",
-    "check": "node tools/build-foundation.mjs --check && node tools/check-tokens.mjs && pnpm run build:adapters && vue-tsc --noEmit -p examples/frameworks",
+    "check": "node tools/build-foundation.mjs --check && node tools/check-tokens.mjs && pnpm run build:adapters && vue-tsc --noEmit -p examples/frameworks && node tools/check-starter-skills.mjs",
     "check:studio": "node tools/check-studio.mjs",
     "check:styles": "node tools/check-styles.mjs",
     "check:collection": "node tools/check-collection.mjs",

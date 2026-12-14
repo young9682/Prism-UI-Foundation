@@ -1,13 +1,79 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { palettes } from '../packages/foundation/theme.mjs';
+
+// Serve the real HTML starter and bundle on an isolated test origin. This
+// exercises native storage events even when the Studio checks run over file:.
+async function checkCrossTabAppearance(browser) {
+  const origin = 'http://luminous-starter.test';
+  const files = new Map([
+    ['/', '../tools/starters/html/index.html'],
+    ['/prism/theme.browser.js', '../packages/foundation/theme.browser.js'],
+    ['/prism/tokens.css', '../packages/foundation/tokens.css'],
+    ['/prism/components.css', '../packages/foundation/components.css']
+  ]);
+  const context = await browser.newContext();
+  context.setDefaultTimeout(8000);
+  try {
+    await context.route('**/*', route => {
+      const url = new URL(route.request().url());
+      const file = url.origin === origin && files.get(url.pathname);
+      return file ? route.fulfill({ path: fileURLToPath(new URL(file, import.meta.url)) }) : route.abort();
+    });
+    const state = page => page.locator('html').evaluate(root => [root.dataset.preset, root.dataset.palette, root.dataset.theme]);
+    const pinnedQuery = '?preset=cobalt&palette=cloud&mode=light&view=compare#capacity';
+    const cases = [
+      [pinnedQuery, ['cobalt', 'cloud', 'light'], ['cobalt', 'cloud', 'light']],
+      ['?mode=dark&view=compare', ['standard', 'graphite', 'dark'], ['fern', 'sage', 'dark']],
+      ['?palette=cloud', ['standard', 'cloud', 'dark'], ['fern', 'cloud', 'light']],
+      ['?preset=gilt', ['gilt', 'midnight', 'dark'], ['gilt', 'midnight', 'dark']],
+      ['?palette=cloud&mode=dark', ['standard', 'cloud', 'dark'], ['standard', 'cloud', 'dark']],
+      ['', ['standard', 'graphite', 'dark'], ['fern', 'sage', 'light']]
+    ];
+    const publisher = await context.newPage();
+    await publisher.goto(origin);
+    const listeners = [];
+    for (const [query, initial, expected] of cases) {
+      const page = await context.newPage();
+      const url = new URL(query, origin).href;
+      await page.goto(url);
+      assert.deepEqual(await state(page), initial, 'Initial appearance: ' + query);
+      await page.evaluate(() => {
+        window.addEventListener('storage', event => {
+          if (event.key === 'prism.appearance.v1') document.documentElement.dataset.receivedAppearance = 'true';
+        });
+      });
+      listeners.push({ page, url, expected });
+    }
+    await publisher.evaluate(() => appearance.set({ preset: 'fern' }));
+    for (const { page, url, expected } of listeners) {
+      await page.locator('html[data-received-appearance=true]').waitFor({ state: 'attached' });
+      assert.equal(page.url(), url, 'An update in another tab must not change the URL');
+      assert.deepEqual(await state(page), expected, 'Cross-tab appearance: ' + url);
+      await page.reload();
+      assert.deepEqual(await state(page), expected, 'Same appearance after refresh: ' + url);
+    }
+    const pinned = listeners[0].page;
+    const edited = new URL(pinned.url());
+    edited.searchParams.set('mode', 'dark');
+    await pinned.getByRole('button', { name: 'Switch color mode', exact: true }).click();
+    assert.equal(pinned.url(), edited.href, 'A local action can update this tab’s URL');
+    assert.deepEqual(await state(pinned), ['cobalt', 'cloud', 'dark']);
+    await pinned.reload();
+    assert.deepEqual(await state(pinned), ['cobalt', 'cloud', 'dark']);
+  } finally {
+    await context.close();
+  }
+}
 
 // With no URL this exercises the distribution by opening it directly from disk.
 const entry = process.argv[2] ? new URL('studio/index.html', process.argv[2]) : new URL('../studio/index.html', import.meta.url);
 const { themes } = JSON.parse(await readFile(new URL('../packages/foundation/tokens.json', import.meta.url), 'utf8'));
 const browser = await chromium.launch({ channel: process.env.PRISM_BROWSER_CHANNEL || undefined });
 try {
+  await checkCrossTabAppearance(browser);
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   const page = await context.newPage();
   page.setDefaultTimeout(8000);
@@ -165,7 +231,7 @@ try {
   assert(await page.locator('#chart-tip').isHidden());
   assert.deepEqual(errors, []);
   assert.deepEqual(external, []);
-  console.log(`Studio browser checks passed over ${entry.protocol} for ${Object.keys(palettes).length * 2} appearance variants, component state, live composition and navigation.`);
+  console.log(`Studio browser checks passed over ${entry.protocol} for ${Object.keys(palettes).length * 2} appearance variants, cross-tab URL precedence, component state, live composition and navigation.`);
 } finally {
   await browser.close();
 }

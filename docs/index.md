@@ -35,4 +35,14 @@ pnpm init:page ../my-vue-app --framework vue
 
 HTML 项目可以直接打开 `index.html`。React 和 Vue 项目包含独立的 pnpm 工作区、Foundation 和所选适配器。在目标目录运行 `pnpm install`、`pnpm dev` 进行开发，运行 `pnpm build` 验证类型并构建可部署页面。三个起步页都提供能操作的颜色模式切换和容量表，也都带有指向自己源文件的项目级 `prism-frontend` Skill。
 
+### 发布到子路径
+
+React 和 Vue 起步项目部署在域名根路径 `/` 时，直接运行 `pnpm build`。如果要部署到 `/project/` 这样的子路径（例如 GitHub Pages 项目站点），在生成的项目目录运行：
+
+```sh
+pnpm build --base=/project/
+```
+
+将 `/project/` 换成实际发布路径，并把 `dist/` 的内容发布到该路径。若直接使用默认构建，页面仍会从域名根路径加载 JS 和 CSS。
+
 [Studio 工作台](./studio.md) · [组件接入](./integration.md) · [业务模板](./templates.md) · [迁移与检查](./migration.md)

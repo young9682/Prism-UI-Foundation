@@ -142,9 +142,8 @@ function connect(root, persistent = true) {
     }
     function onStorage(event) {
         if (event.key === null || event.key === preferenceKey || event.key === legacyKey) {
-            const next = preference();
-            syncURL(next);
-            update(next);
+            // Reapply this tab's URL overrides without rewriting its address.
+            update(readAppearance());
         }
     }
     function onHistory() {
